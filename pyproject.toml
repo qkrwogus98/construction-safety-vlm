@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "construction-safety-vlm"
+version = "0.1.0"
+description = "Traceable CARE research core organized for a six-stage code walkthrough"
+requires-python = ">=3.10"
+
+[project.scripts]
+care-train = "construction_safety_vlm._support.runner:cli"
+care-prepare-data = "construction_safety_vlm.data:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+construction_safety_vlm = ["_support/*.json"]

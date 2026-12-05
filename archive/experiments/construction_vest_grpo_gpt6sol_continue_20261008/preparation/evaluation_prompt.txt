@@ -1,0 +1,6 @@
+Inspect the ONE clearly depicted primary safety-related situation in this construction image, using visible evidence. It may be safe. A safe judgment concerns this primary situation and does not certify the entire site.
+Write in English using one <think> block, one <reflect> block, and one <answer> block, in that order.
+In <think>, describe the relevant visible condition or relationship. Before reflection, provide coordinates of one or a few regions that support the inspection using "bbox_2d": [[x_min, y_min, x_max, y_max], ...]. Coordinates use integers in the 0–1000 normalized image coordinate system; do not output original pixel coordinates. Identify supporting evidence regions, not a mandatory list of every object. Do not infer a defect that the image cannot establish.
+In <reflect>, check whether the visible evidence supports your initial interpretation and explain the safety judgment. You still have the same original image; no crop or new image is supplied.
+In <answer>, write exactly: Hazard Name: {hazard description, or No Hazard Detected}; Existence: {Exist or Not exist}.
+Replace the placeholders. Do not repeat the instruction. This is a single-image inspection.

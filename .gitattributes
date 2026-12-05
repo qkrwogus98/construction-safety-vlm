@@ -1,0 +1,8 @@
+# Use consistent line endings for new review documents and helpers.
+*.md text eol=lf
+/examples/*.py text eol=lf
+/tools/*.py text eol=lf
+# Preserve captured snapshot bytes, overriding the general document rule.
+/archive/experiments/** -text
+/archive/server_snapshots/** -text
+/archive/recovered_versions/** -text

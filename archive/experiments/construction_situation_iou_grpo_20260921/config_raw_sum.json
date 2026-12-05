@@ -1,0 +1,33 @@
+{
+  "arm": "raw_sum",
+  "training_backend": "/mnt/nvme0ssd/vlm_con_2/grpo",
+  "sft_code": "/mnt/nvme0ssd/vlm_con_2/construction_situation_focus_20260921/sft_focus",
+  "sft_config": "/mnt/nvme0ssd/vlm_con_2/construction_situation_focus_20260921/experiment_focus_v6_sft.json",
+  "sft_training_report": "/mnt/nvme0ssd/vlm_con_2/runs/sft_focus_v6_full_20260921/training_report.json",
+  "adapter_path": "/mnt/nvme0ssd/vlm_con_2/runs/sft_focus_v6_full_20260921/adapter",
+  "dataset_dir": "/mnt/nvme0ssd/vlm_con_2/data/approved_v6_situation_focus_normalized1000",
+  "profile_report": "/mnt/nvme0ssd/vlm_con_2/runs/profile_situation_iou_raw_sum_20260921/profile_report.json",
+  "seed": 20260917,
+  "profile_steps": 2,
+  "train_steps": 50,
+  "prompts_per_step": 2,
+  "num_generations": 4,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "max_new_tokens": 640,
+  "learning_rate": 1e-6,
+  "weight_decay": 0.01,
+  "clip": 0.2,
+  "beta": 0.02,
+  "max_grad_norm": 1.0,
+  "save_steps": 5,
+  "monitor_samples": 20,
+  "cuda_memory_fraction": 0.55,
+  "reward_weights": {
+    "assessment": 1.0,
+    "structure": 1.0,
+    "object_iou": 1.0,
+    "situation_iou": 1.0
+  }
+}

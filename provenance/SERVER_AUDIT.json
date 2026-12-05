@@ -1,0 +1,934 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "checked_at_utc": "2026-12-04T16:36:18.287871+00:00",
+  "host_alias": "server",
+  "scope": {
+    "primary_root": "/mnt/nvme0ssd/vlm_con_2",
+    "primary_runs": "130 immediate run directories; selected bounded identity/status/report files",
+    "primary_source_inventory": "Bounded construction_*, sft, grpo, configs source/configuration hashes; targeted backup and config follow-up. Inventory includes optional/generated metadata.",
+    "older_roots": "Bounded top-level and named source-folder inspection, selected checkpoint metadata; one notebook code-only inspection.",
+    "excluded": [
+      "other hosts",
+      "project imports/execution",
+      "training/inference",
+      "teacher/judge API calls",
+      "model weight retrieval",
+      "dataset row retrieval",
+      "complete historical filesystem states"
+    ]
+  },
+  "baseline_manifest": "provenance/SOURCE_MANIFEST.json",
+  "original_manifest_files": 767,
+  "comparison": {
+    "runs_scanned": 130,
+    "runs_with_recorded_code": 97,
+    "primary_inventory_files": 44710,
+    "all_recorded_run_file_associations": 2324,
+    "excluded_appledouble_associations": 79,
+    "excluded_appledouble_distinct_path_hash_pairs": 42,
+    "substantive_associations": 2245,
+    "before_recovery": {
+      "covered_exact_mapped_path": 1975,
+      "covered_same_content_other_archived_path": 212,
+      "missing_fetchable_associations": 31,
+      "missing_fetchable_unique_files": 12,
+      "unresolved_associations": 27,
+      "unresolved_distinct_path_hash_pairs": 15
+    },
+    "after_recovery": {
+      "covered_substantive_associations": 2233,
+      "unresolved_associations": 12,
+      "unresolved_distinct_path_hash_pairs": 8,
+      "code_bearing_runs_without_unresolved_substantive_hashes": 85
+    },
+    "interpretation": "Run identities can hash unexecuted test/support files. Content coverage is not proof of complete executed dependency or numerical reproducibility.",
+    "after_initial_recovery": {
+      "covered_substantive_associations": 2218,
+      "unresolved_associations": 27,
+      "code_bearing_runs_without_unresolved_substantive_hashes": 76
+    }
+  },
+  "selected_runs": [
+    {
+      "run": "g5_batched_3epoch_1024_20261001",
+      "recorded_source_entries": 36,
+      "coverage": {
+        "covered_exact_path": 36
+      },
+      "seed": 20260917,
+      "reports": {
+        "REPORT.json": {
+          "success": true,
+          "reached_horizon": true,
+          "step": 19764,
+          "horizon": 19764,
+          "mode": "train",
+          "epochs_completed": 3,
+          "epochs_planned": 3
+        },
+        "LATEST.json": {
+          "step": 19764,
+          "checkpoint": "checkpoint-19764"
+        },
+        "run_control.json": {
+          "horizon": 19764,
+          "mode": "train"
+        }
+      }
+    },
+    {
+      "run": "care_v1_3epoch_seed20260917_20261029",
+      "recorded_source_entries": 36,
+      "coverage": {
+        "covered_exact_path": 36
+      },
+      "seed": 20260917,
+      "reports": {
+        "REPORT.json": {
+          "success": false,
+          "reached_horizon": false,
+          "step": 12325,
+          "horizon": 19764,
+          "mode": "train",
+          "epochs_completed": 1,
+          "epochs_planned": 3
+        },
+        "LATEST.json": {
+          "step": 12325,
+          "checkpoint": "checkpoint-12325"
+        },
+        "run_control.json": {
+          "horizon": 19764,
+          "mode": "train"
+        }
+      }
+    },
+    {
+      "run": "care_v2_fields_3epoch_seed20260917_20261029",
+      "recorded_source_entries": 35,
+      "coverage": {
+        "covered_exact_path": 35
+      },
+      "seed": 20260917,
+      "reports": {
+        "REPORT.json": {
+          "success": false,
+          "reached_horizon": false,
+          "step": 13176,
+          "horizon": 19764,
+          "mode": "train",
+          "epochs_completed": 2,
+          "epochs_planned": 3
+        },
+        "LATEST.json": {
+          "step": 13176,
+          "checkpoint": "checkpoint-13176"
+        },
+        "run_control.json": {
+          "horizon": 19764,
+          "mode": "train"
+        }
+      }
+    },
+    {
+      "run": "answer_only_chan_adapted_2epoch_20261104",
+      "recorded_source_entries": 39,
+      "coverage": {
+        "covered_exact_path": 39
+      },
+      "seed": 20260917,
+      "reports": {
+        "REPORT.json": {
+          "success": false,
+          "reached_horizon": false,
+          "step": 8999,
+          "horizon": 13176,
+          "mode": "train",
+          "epochs_completed": 1,
+          "epochs_planned": 2
+        },
+        "LATEST.json": {
+          "step": 8999,
+          "checkpoint": "checkpoint-8999"
+        },
+        "run_control.json": {
+          "horizon": 13176,
+          "mode": "train"
+        }
+      }
+    },
+    {
+      "run": "vest_grpo_gpt6sol_fulltrain_20261008",
+      "recorded_source_entries": 8,
+      "coverage": {
+        "covered_content_at_other_path": 8
+      },
+      "seed": 20260917,
+      "reports": {
+        "LATEST.json": {
+          "step": 6588,
+          "checkpoint": "checkpoint-6588"
+        },
+        "STATUS.json": {
+          "step": 6588,
+          "mode": "train",
+          "stage": "grpo",
+          "status": "complete"
+        }
+      }
+    }
+  ],
+  "state_profile_config": {
+    "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+    "sha256": "3af4f3b7365f4be15a6dabe34c44be6f45b9061c04361939a9f8f23c904f6e71",
+    "entire_parsed_config_matches_both_profile_identities": true,
+    "runs": [
+      "state_grpo_v1_profile_continuous",
+      "state_grpo_v1_profile_resumed"
+    ]
+  },
+  "later_care_v1_config": {
+    "source_path": "/mnt/nvme0ssd/vlm_con_2/runs/care_v1_3epoch_seed20260917_20261029/identity.json",
+    "source_sha256": "4441391b6cb067027f97b776b3b68d9126dc8990bc0403de8797a82c78ccaa38",
+    "source_bytes": 8810,
+    "json_pointer": "/config_without_arm_and_profile_path",
+    "canonical_json_sha256": "a39e9eb785bdcbd82e583f23b1a0685e4e9b12fa21a624f77dfd041a93c024f0",
+    "different_keys_from_current_g5_config": [
+      "profile_report",
+      "arm"
+    ],
+    "training_values_match_archived_g5_config": true,
+    "separate_named_prepared_config_located": false,
+    "interpretation": "Only arm and profile_report differ; identity format intentionally excludes these fields. Embedded run settings are represented by existing G5 configuration."
+  },
+  "older_roots": [
+    {
+      "root": "/mnt/nvme0ssd/vlm_con",
+      "bounded_source_inventory_count": 73,
+      "checkpoint_metadata_file_count": 17,
+      "source_hash_matches_in_original_manifest": 0,
+      "training_checkpoints": [
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs_qwen35/checkpoint-100/trainer_state.json",
+          "sha256": "61232fa4fe9af70c34760bbd4987e63c9d9acfd8e152eb12bc04e16d1f4562a2",
+          "fields": {
+            "epoch": 0.0019021441920404776,
+            "global_step": 100,
+            "max_steps": 100,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs/first_lora/checkpoint-50000/trainer_state.json",
+          "sha256": "87fe68f6d9ef94d676aef28943aedc83b36efe6579da011f93b72c45e0eaaf88",
+          "fields": {
+            "epoch": 0.8591065292096219,
+            "global_step": 50000,
+            "max_steps": 58200,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs/first_lora/checkpoint-55000/trainer_state.json",
+          "sha256": "ac224372933830ea65d322bfacb2d2a2520c01e3b194226335c9b40bca5c347e",
+          "fields": {
+            "epoch": 0.9450171821305842,
+            "global_step": 55000,
+            "max_steps": 58200,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs/first_lora/checkpoint-58200/trainer_state.json",
+          "sha256": "0227bc08e00a85136427bdab30b6c74e47e937023220d7fad05f1332af580cbc",
+          "fields": {
+            "epoch": 1.0,
+            "global_step": 58200,
+            "max_steps": 58200,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs_v2/checkpoint-65000/trainer_state.json",
+          "sha256": "b4f093f96a2f466bede6c048277c336eeaa1914cfe6a8251d837a402e0993eb2",
+          "fields": {
+            "epoch": 0.9259259259259259,
+            "global_step": 65000,
+            "max_steps": 70200,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs_v2/checkpoint-70000/trainer_state.json",
+          "sha256": "2d8f5b8212393289ec93d52624bdd13ec5d4c5a22bbe74e2800f3469b8a3498c",
+          "fields": {
+            "epoch": 0.9971509971509972,
+            "global_step": 70000,
+            "max_steps": 70200,
+            "num_train_epochs": 1
+          }
+        },
+        {
+          "path": "/mnt/nvme0ssd/vlm_con/outputs_v2/checkpoint-70200/trainer_state.json",
+          "sha256": "aa8a580f88e47b0ea039b979e4b357b81297da2f173308822b5b6b1f25c705c6",
+          "fields": {
+            "epoch": 1.0,
+            "global_step": 70200,
+            "max_steps": 70200,
+            "num_train_epochs": 1
+          }
+        }
+      ]
+    },
+    {
+      "root": "/mnt/nvme0ssd/vlm_back",
+      "bounded_source_inventory_count": 14,
+      "checkpoint_metadata_file_count": 0,
+      "source_hash_matches_in_original_manifest": 0,
+      "training_checkpoints": []
+    }
+  ],
+  "recovery": {
+    "status": "fetched_and_remote_hash_verified",
+    "source_files": 17,
+    "remote_original_bytes": 278602,
+    "published_byte_identical_files": 16,
+    "published_code_preserved_output_cleared_notebooks": 1,
+    "notebook_cleared_output_count": 9,
+    "original_notebook_retention": "Untouched remote original and ignored local verification copy.",
+    "manifest": "provenance/SERVER_SOURCE_MANIFEST.json",
+    "files": [
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_b_conditional_20260926/PARENT_SOURCE.json",
+        "kind": "metadata",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "grpo_situation_b_conditional_1epoch_20260926",
+          "preflight_situation_b_conditional_20260926T221928_141803",
+          "profile_situation_b_conditional_20260926",
+          "profile_situation_b_conditional_resume_20260926"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_situation_iou_grpo_b_conditional_20260926/PARENT_SOURCE.json",
+        "packaging": "byte_identical",
+        "source_sha256": "a79e9070334e99d4f8acca3f996fa776c09e468de8fa70c7c0292589fdf6f402",
+        "source_bytes": 962,
+        "packaged_sha256": "a79e9070334e99d4f8acca3f996fa776c09e468de8fa70c7c0292589fdf6f402",
+        "packaged_bytes": 962
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/optimized_runtime.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_20260930",
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/optimized_runtime.py",
+        "packaging": "byte_identical",
+        "source_sha256": "017257e12dc12d5e01a82453d013f1d6c65aeb595f9da4adb996555eb580a49a",
+        "source_bytes": 11383,
+        "packaged_sha256": "017257e12dc12d5e01a82453d013f1d6c65aeb595f9da4adb996555eb580a49a",
+        "packaged_bytes": 11383
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_client.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_20260930",
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_client.py",
+        "packaging": "byte_identical",
+        "source_sha256": "95aa4afa67958c44202760a310e8ade362f9eb705bd6e673f9cd22edb96841e4",
+        "source_bytes": 12345,
+        "packaged_sha256": "95aa4afa67958c44202760a310e8ade362f9eb705bd6e673f9cd22edb96841e4",
+        "packaged_bytes": 12345
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_runtime.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_20260930",
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_runtime.py",
+        "packaging": "byte_identical",
+        "source_sha256": "9a94324dff0f291fe99f6d22a0b9b4813de510a6ce95b86a6bb46aa6d2ddd0bf",
+        "source_bytes": 8770,
+        "packaged_sha256": "9a94324dff0f291fe99f6d22a0b9b4813de510a6ce95b86a6bb46aa6d2ddd0bf",
+        "packaged_bytes": 8770
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_validation.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_20260930",
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_validation.py",
+        "packaging": "byte_identical",
+        "source_sha256": "661bebd8d0c179f45050185c166dfabc4ec1166f1b48e31bd70618721bd507f8",
+        "source_bytes": 9312,
+        "packaged_sha256": "661bebd8d0c179f45050185c166dfabc4ec1166f1b48e31bd70618721bd507f8",
+        "packaged_bytes": 9312
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_worker.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_20260930",
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_worker.py",
+        "packaging": "byte_identical",
+        "source_sha256": "5b008cb6bbf614f1cf858959372b1879ede0748ea888c9c013f9e73f1a4fc54f",
+        "source_bytes": 21711,
+        "packaged_sha256": "5b008cb6bbf614f1cf858959372b1879ede0748ea888c9c013f9e73f1a4fc54f",
+        "packaged_bytes": 21711
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/gpu_memory_monitor.py",
+        "kind": "verification_support",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/gpu_memory_monitor.py",
+        "packaging": "byte_identical",
+        "source_sha256": "75e220c1667790afa6f6cd213b21e67ed6cd198fddc8190cdf320f487594201d",
+        "source_bytes": 2414,
+        "packaged_sha256": "75e220c1667790afa6f6cd213b21e67ed6cd198fddc8190cdf320f487594201d",
+        "packaged_bytes": 2414
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+        "packaging": "byte_identical",
+        "source_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+        "source_bytes": 35418,
+        "packaged_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+        "packaged_bytes": 35418
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_inference.py",
+        "kind": "verification_support",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_inference.py",
+        "packaging": "byte_identical",
+        "source_sha256": "edc54d326fc14660d0f13597ce3755e8abbefff98b09e02d7618e4218b32c7d7",
+        "source_bytes": 14456,
+        "packaged_sha256": "edc54d326fc14660d0f13597ce3755e8abbefff98b09e02d7618e4218b32c7d7",
+        "packaged_bytes": 14456
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_resume.py",
+        "kind": "verification_support",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "papo_vllm_preflight_clean_20260930",
+          "papo_vllm_preflight_final_20260930"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_resume.py",
+        "packaging": "byte_identical",
+        "source_sha256": "e8c12f77733a4fc0c1e35ea5b8da2fabe581a9ec1b434c0c79a368ab90684892",
+        "source_bytes": 9280,
+        "packaged_sha256": "e8c12f77733a4fc0c1e35ea5b8da2fabe581a9ec1b434c0c79a368ab90684892",
+        "packaged_bytes": 9280
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/state_core.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "state_grpo_v1_profile_continuous",
+          "state_grpo_v1_profile_resumed"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/state_core.py",
+        "packaging": "byte_identical",
+        "source_sha256": "bc7704c11c650a2edff0b37274564fa139059f517f060681151ee424c64c57dd",
+        "source_bytes": 10533,
+        "packaged_sha256": "bc7704c11c650a2edff0b37274564fa139059f517f060681151ee424c64c57dd",
+        "packaged_bytes": 10533
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/train.py",
+        "kind": "training_source",
+        "evidence_level": "exact_run_identity_hash",
+        "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+        "run_associations": [
+          "state_grpo_v1_profile_continuous",
+          "state_grpo_v1_profile_resumed"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/train.py",
+        "packaging": "byte_identical",
+        "source_sha256": "5bf661e90b13e2258eed31ba94d568d1de3efc504aa1cd24cca6caa3a6c02288",
+        "source_bytes": 25375,
+        "packaged_sha256": "5bf661e90b13e2258eed31ba94d568d1de3efc504aa1cd24cca6caa3a6c02288",
+        "packaged_bytes": 25375
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+        "kind": "training_config",
+        "evidence_level": "exact_identity_config_value_match",
+        "reason": "Previously absent source_fixed.json; its entire parsed JSON equals config in both state profile identities.",
+        "run_associations": [
+          "state_grpo_v1_profile_continuous",
+          "state_grpo_v1_profile_resumed"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+        "packaging": "byte_identical",
+        "source_sha256": "3af4f3b7365f4be15a6dabe34c44be6f45b9061c04361939a9f8f23c904f6e71",
+        "source_bytes": 3070,
+        "packaged_sha256": "3af4f3b7365f4be15a6dabe34c44be6f45b9061c04361939a9f8f23c904f6e71",
+        "packaged_bytes": 3070
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con/train_9B.py",
+        "kind": "older_training_source_candidate",
+        "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+        "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+        "run_associations": [
+          "vlm_con/outputs_v2/checkpoint-70200"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con/train_9B.py",
+        "packaging": "byte_identical",
+        "source_sha256": "273ac5b69440c6cfb9b39e4568a2a2c58be5f594d80a4cc63666754b65dc29d4",
+        "source_bytes": 5127,
+        "packaged_sha256": "273ac5b69440c6cfb9b39e4568a2a2c58be5f594d80a4cc63666754b65dc29d4",
+        "packaged_bytes": 5127
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con/Qwen3_5_4B_ConstructionSafety_pilot.py",
+        "kind": "older_training_source_candidate",
+        "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+        "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+        "run_associations": [
+          "vlm_con/outputs_v2/checkpoint-70200"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con/Qwen3_5_4B_ConstructionSafety_pilot.py",
+        "packaging": "byte_identical",
+        "source_sha256": "60de7f6ef5e60830c875c6be0aa0a3bdce3b8d811fa75965911b89dccc072ef6",
+        "source_bytes": 13749,
+        "packaged_sha256": "60de7f6ef5e60830c875c6be0aa0a3bdce3b8d811fa75965911b89dccc072ef6",
+        "packaged_bytes": 13749
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con/convert2.py",
+        "kind": "older_training_source_candidate",
+        "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+        "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+        "run_associations": [
+          "vlm_con/outputs_v2/checkpoint-70200"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con/convert2.py",
+        "packaging": "byte_identical",
+        "source_sha256": "ce95b9b2d9fc138961c74aa35fcc2c8e3629c14d05915e940212db3154f70267",
+        "source_bytes": 65881,
+        "packaged_sha256": "ce95b9b2d9fc138961c74aa35fcc2c8e3629c14d05915e940212db3154f70267",
+        "packaged_bytes": 65881
+      },
+      {
+        "remote_path": "/mnt/nvme0ssd/vlm_con/unsloth.ipynb",
+        "kind": "historical_training_notebook",
+        "evidence_level": "matching_output_path_and_step_budget_without_run_source_hash",
+        "reason": "Notebook code sets output_dir=outputs_qwen35 and max_steps=100, matching observed trainer_state global_step=max_steps=100.",
+        "run_associations": [
+          "vlm_con/outputs_qwen35/checkpoint-100"
+        ],
+        "snapshot_path": "archive/server_snapshots/20261205/vlm_con/unsloth.ipynb",
+        "packaging": "outputs_and_execution_counts_cleared_code_cells_preserved",
+        "source_sha256": "307daa284ebab969a0f74f72d94168a23b9aca5201f34bd937137b0f75261374",
+        "source_bytes": 28816,
+        "packaged_sha256": "837779520fefcf8e739566887aa9fd37ac921aee9c2ce5f240bf008288da5c3f",
+        "packaged_bytes": 7483
+      }
+    ],
+    "published_bytes": 257269
+  },
+  "unresolved_substantive_source_versions": [
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_ce_20260930/train.py",
+      "recorded_sha256": "8e15405a13cb28cd551acb7999666eb8e7a025a2f486b716b64cce7d054ea012",
+      "current_remote_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+      "archived_source_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+      "runs": [
+        "assessment_ce_ce_pilot_profile_20260930",
+        "assessment_ce_g2_baseline_pilot_profile_20260930"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "trainer_smoke.py",
+      "recorded_sha256": "c6c6f746e70f340e944576e9cd827152a8bdb74e2e0668294390a6bdff496f36",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "evidence_grpo_smoke_v5_continuous_20260918_incomplete_before_checkpoint"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "rollout_variance.py",
+      "recorded_sha256": "649161cacb2f2726764368453e2583601829e8a7d32267f03e839d0911c17bb0",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "evidence_rollout_variance_v5_micro_n2_g4_20260918"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "train.py",
+      "recorded_sha256": "c56648f7ae7872593f46459f2957f2189a2236e04c082f4075f589cd2cbcc944",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "optimized_gpu_verification_20260923"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_20260930/tools/verify_resume.py",
+      "recorded_sha256": "89bcfd55f5ee30a22eae5acc863786c50e50c476fd3f40934eb321edbbde7d8b",
+      "current_remote_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+      "archived_source_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+      "runs": [
+        "papo_3epoch_1024_profile_20260930",
+        "papo_3epoch_1024_profile_20260930_resume_check"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+      "recorded_sha256": "7ca7acbcd2443609750ef26887ee40ec6020615f03166a754714d4c27af5a690",
+      "current_remote_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+      "archived_source_sha256": null,
+      "runs": [
+        "papo_vllm_preflight_20260930"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_20260921/train.py",
+      "recorded_sha256": "288492cfa42caae7dbbcb8018a456266e7f541432674e18f726986078944d25d",
+      "current_remote_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+      "archived_source_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+      "runs": [
+        "preflight_situation_iou_integration_only_20260921",
+        "profile_situation_iou_integration_checkpoint200_20260921"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_fast_20260921/train.py",
+      "recorded_sha256": "8a7134a6c873ed7a47fee9d38081364d05dc3293a67bf38d187b5a4322c9866d",
+      "current_remote_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+      "archived_source_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+      "runs": [
+        "profile_situation_flash_smoke_20260921",
+        "train_situation_flash_smoke_20260921"
+      ],
+      "status": "not_located_in_bounded_audit"
+    }
+  ],
+  "unresolved_final_model_lineage": [
+    "Final manuscript CARE described as another server/seed: exact run/config/checkpoint/evaluation chain not established in this host scope.",
+    "Final Astra-teacher/Astra-judge VEST: exact training/evaluation chain not established. Historical Sol-judge VEST is separate."
+  ],
+  "primary_seed_observation": {
+    "records_with_seed_20260917": 105,
+    "records_without_extracted_seed": 25,
+    "interpretation": "Scoped observation; does not establish absence of other seeds on other hosts or uninspected locations."
+  },
+  "raw_metadata_policy": "Raw inventory and reports remain local verification artifacts. This document contains selected fields, source hashes, paths and coverage conclusions only.",
+  "deep_search_follow_up": {
+    "date_local": "2026-12-05",
+    "additional_exact_versions_recovered": 7,
+    "recovered_manifest": "provenance/RECOVERED_SOURCE_MANIFEST.json",
+    "remaining_versions": [
+      {
+        "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_ce_20260930/train.py",
+        "recorded_sha256": "8e15405a13cb28cd551acb7999666eb8e7a025a2f486b716b64cce7d054ea012",
+        "current_remote_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+        "archived_source_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+        "runs": [
+          "assessment_ce_ce_pilot_profile_20260930",
+          "assessment_ce_g2_baseline_pilot_profile_20260930"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "trainer_smoke.py",
+        "recorded_sha256": "c6c6f746e70f340e944576e9cd827152a8bdb74e2e0668294390a6bdff496f36",
+        "current_remote_sha256": null,
+        "archived_source_sha256": null,
+        "runs": [
+          "evidence_grpo_smoke_v5_continuous_20260918_incomplete_before_checkpoint"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "rollout_variance.py",
+        "recorded_sha256": "649161cacb2f2726764368453e2583601829e8a7d32267f03e839d0911c17bb0",
+        "current_remote_sha256": null,
+        "archived_source_sha256": null,
+        "runs": [
+          "evidence_rollout_variance_v5_micro_n2_g4_20260918"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "train.py",
+        "recorded_sha256": "c56648f7ae7872593f46459f2957f2189a2236e04c082f4075f589cd2cbcc944",
+        "current_remote_sha256": null,
+        "archived_source_sha256": null,
+        "runs": [
+          "optimized_gpu_verification_20260923"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_20260930/tools/verify_resume.py",
+        "recorded_sha256": "89bcfd55f5ee30a22eae5acc863786c50e50c476fd3f40934eb321edbbde7d8b",
+        "current_remote_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+        "archived_source_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+        "runs": [
+          "papo_3epoch_1024_profile_20260930",
+          "papo_3epoch_1024_profile_20260930_resume_check"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+        "recorded_sha256": "7ca7acbcd2443609750ef26887ee40ec6020615f03166a754714d4c27af5a690",
+        "current_remote_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+        "archived_source_sha256": null,
+        "runs": [
+          "papo_vllm_preflight_20260930"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_20260921/train.py",
+        "recorded_sha256": "288492cfa42caae7dbbcb8018a456266e7f541432674e18f726986078944d25d",
+        "current_remote_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+        "archived_source_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+        "runs": [
+          "preflight_situation_iou_integration_only_20260921",
+          "profile_situation_iou_integration_checkpoint200_20260921"
+        ],
+        "status": "not_located_in_bounded_audit"
+      },
+      {
+        "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_fast_20260921/train.py",
+        "recorded_sha256": "8a7134a6c873ed7a47fee9d38081364d05dc3293a67bf38d187b5a4322c9866d",
+        "current_remote_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+        "archived_source_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+        "runs": [
+          "profile_situation_flash_smoke_20260921",
+          "train_situation_flash_smoke_20260921"
+        ],
+        "status": "not_located_in_bounded_audit"
+      }
+    ],
+    "scope": "Local compressed snapshots and server verification/backup snapshots resolved seven historical source versions. Original observations above remain the record of the first audit. No final CARE different-seed or Astra/Astra VEST source-to-model linkage is established by these recoveries.",
+    "source_search_scope": "Local project/backup sources, local Git source history, server VLM roots and HDD mirrors, compressed source snapshots, editor source history, and bounded small unreferenced Git blobs. Detailed access and scan logs remain private local files.",
+    "final_model_lineage": "No final CARE different-seed or Astra/Astra VEST chain established. The verified historical VEST training/evaluation chain uses a gpt-6-sol judge; Astra teacher-data preparation alone does not establish the final training run."
+  },
+  "initial_unresolved_source_versions": [
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_ce_20260930/train.py",
+      "recorded_sha256": "8e15405a13cb28cd551acb7999666eb8e7a025a2f486b716b64cce7d054ea012",
+      "current_remote_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+      "archived_source_sha256": "6a1f6573b7bbe8497a1bc7c6a7f4863638ba296d97cce61986fa86257f1a3880",
+      "runs": [
+        "assessment_ce_ce_pilot_profile_20260930",
+        "assessment_ce_g2_baseline_pilot_profile_20260930"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_credit_20261001/assessment_credit.py",
+      "recorded_sha256": "a58e0ab6c9b4f807848f304ef9d75501a4f87c9aaa6d46472b492cd6ea1f9130",
+      "current_remote_sha256": "45378b58d6aa4d5fc985759a5b842276e8052b46429801396b776b6adcb06b3e",
+      "archived_source_sha256": "45378b58d6aa4d5fc985759a5b842276e8052b46429801396b776b6adcb06b3e",
+      "runs": [
+        "assessment_credit_gpu_verification_20261001",
+        "assessment_credit_preflight_20261001"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_credit_20261001/optimized_runtime.py",
+      "recorded_sha256": "c39a094b4e5b67d58835da7439fab646fb32bca46c64fe60fe7cf49f67e45127",
+      "current_remote_sha256": "c5832cd36e53334efe6a12dbeed5a5ff45382199394ddb4585248d548fc80727",
+      "archived_source_sha256": "c5832cd36e53334efe6a12dbeed5a5ff45382199394ddb4585248d548fc80727",
+      "runs": [
+        "assessment_credit_gpu_verification_20261001",
+        "assessment_credit_preflight_20261001"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "rescore_name_iou_v2.py",
+      "recorded_sha256": "445dd6596bd226b3305c4ad628d98b3302d649acce650426248e0ab30b36483f",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "eval_gpt51_test_full_syntax_v3_20260917",
+        "eval_test_base_syntax_v3_20260917",
+        "eval_test_lora_syntax_v3_20260917"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "checkpoint_eval.py",
+      "recorded_sha256": "75b21663d21286b64d4a48e3d30b607f7ba04b504eb6f3b7914a60148440b79e",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "monitor.py",
+      "recorded_sha256": "a017b2b90733f41c150d97ea986791451be25236d0f8e8f083e5cb30e62266c2",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "periodic_bert.py",
+      "recorded_sha256": "284899b0a0fac90fc5d9d4269805fb4a6f8fe0c77c30fba39e2b269b228f34fd",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "trainer_smoke.py",
+      "recorded_sha256": "c6c6f746e70f340e944576e9cd827152a8bdb74e2e0668294390a6bdff496f36",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "evidence_grpo_smoke_v5_continuous_20260918_incomplete_before_checkpoint"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "rollout_variance.py",
+      "recorded_sha256": "649161cacb2f2726764368453e2583601829e8a7d32267f03e839d0911c17bb0",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "evidence_rollout_variance_v5_micro_n2_g4_20260918"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "train.py",
+      "recorded_sha256": "c56648f7ae7872593f46459f2957f2189a2236e04c082f4075f589cd2cbcc944",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "optimized_gpu_verification_20260923"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_20260930/tools/verify_resume.py",
+      "recorded_sha256": "89bcfd55f5ee30a22eae5acc863786c50e50c476fd3f40934eb321edbbde7d8b",
+      "current_remote_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+      "archived_source_sha256": "5f02757ff06bb33e259544e5b7b418fc920fb5cd3cc9b6cb9b6fdfa11ddce270",
+      "runs": [
+        "papo_3epoch_1024_profile_20260930",
+        "papo_3epoch_1024_profile_20260930_resume_check"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+      "recorded_sha256": "7ca7acbcd2443609750ef26887ee40ec6020615f03166a754714d4c27af5a690",
+      "current_remote_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+      "archived_source_sha256": null,
+      "runs": [
+        "papo_vllm_preflight_20260930"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_20260921/train.py",
+      "recorded_sha256": "288492cfa42caae7dbbcb8018a456266e7f541432674e18f726986078944d25d",
+      "current_remote_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+      "archived_source_sha256": "fb800172b316fe06e84e106a12074a0222f86c15f122d6391adfe1bc53b8051a",
+      "runs": [
+        "preflight_situation_iou_integration_only_20260921",
+        "profile_situation_iou_integration_checkpoint200_20260921"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_fast_20260921/train.py",
+      "recorded_sha256": "8a7134a6c873ed7a47fee9d38081364d05dc3293a67bf38d187b5a4322c9866d",
+      "current_remote_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+      "archived_source_sha256": "f5c2272a61491ed506281fa44c046a111d2d1d56054446a8afe4757438a6be2b",
+      "runs": [
+        "profile_situation_flash_smoke_20260921",
+        "train_situation_flash_smoke_20260921"
+      ],
+      "status": "not_located_in_bounded_audit"
+    },
+    {
+      "recorded_path": "check_judge.py",
+      "recorded_sha256": "8dee685f60e2b793c9edb5ab853ba82a88d8da930ff2ac3136cfd717b5ab9df9",
+      "current_remote_sha256": null,
+      "archived_source_sha256": null,
+      "runs": [
+        "vest_data_prepared_20260927",
+        "vest_data_repeat_20260927"
+      ],
+      "status": "not_located_in_bounded_audit"
+    }
+  ]
+}

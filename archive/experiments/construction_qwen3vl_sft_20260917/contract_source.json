@@ -1,0 +1,12 @@
+{
+  "prompt_version": "construction-safety-common-v1",
+  "schema_version": "construction-safety-vqa-2.1",
+  "role_instruction": "You are a construction-site safety expert. Use only visible evidence.",
+  "question": "Assess whether the safety-related situation shown in this construction-site image is normal or abnormal. Briefly describe the situation and explain your assessment using visible evidence. Identify the visible objects relevant to your assessment by name, and provide a bounding box for each object in the format [x_min, y_min, x_max, y_max]. Clearly link your explanation to the corresponding objects.",
+  "output_instructions": "Assess the depicted safety-related situation; a Normal assessment does not certify that the entire site is safe. Do not infer hidden conditions or invent a location for an absent object.\nReturn exactly one <grounding> block followed by one <answer> block, with no additional sections.\nIn <grounding>, briefly describe the situation, then give one sentence per relevant visible object. Start each object sentence on a new line using this pattern: The OBJECT_NAME at [X_MIN, Y_MIN, X_MAX, Y_MAX] DESCRIPTION.\nReplace OBJECT_NAME with a plain-English object name and each coordinate with a number. Use square brackets only around the four numeric coordinates, never around object names or descriptions. DESCRIPTION may identify the object as relevant to the assessment. Include a specific condition only when it is visibly supported; do not invent defects to fill the pattern.\nIn <answer>, put Assessment: Normal. or Assessment: Abnormal. on its own first line. Then give a concise situation-level reason, referring to the relevant objects. A condition stated about the situation must not automatically be attributed to every listed object.",
+  "coordinate_space": "original_pixels_xyxy",
+  "system_message": null,
+  "annotation_scope": "source safety-related objects; completeness not verified",
+  "reference_scope": "source situation label and annotated object locations; not verified detailed visual rationale",
+  "contract_sha256": "fba126ca845489a42474508e88104691ae2037a56c5ba0e5bbd244cc3d0060c8"
+}

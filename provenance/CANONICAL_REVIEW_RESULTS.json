@@ -1,0 +1,25 @@
+{
+  "time_utc": "2026-12-04T16:48:26.220736+00:00",
+  "scope": "Canonical package behavior and independent archived-helper parity. Tiny CPU policies/injected rollouts; no real model, API, GPU profile or resume validation.",
+  "tests_run": 82,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "skipped_details": [],
+  "network_attempts": 0,
+  "success": true,
+  "elapsed_seconds": 2.669732,
+  "command": "python -B tests/run_canonical_checks.py --report verification_local/canonical/RESULTS.json",
+  "breakdown": {
+    "archived_g5_contracts_rebound_to_canonical": 69,
+    "direct_origin_and_before_after_contracts": 9,
+    "canonical_run_identity_and_asset_contracts": 4
+  },
+  "unexecuted": [
+    "real Qwen inference",
+    "GPU resource profile",
+    "full training",
+    "historical checkpoint resume",
+    "cross-hardware replay"
+  ]
+}

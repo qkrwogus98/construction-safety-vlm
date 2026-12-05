@@ -1,0 +1,25 @@
+{
+  "core.py": {
+    "sha256": "e8523647fc5f68db5e04a697975466cc7a9e5d6d840259de6d612f66979a9856",
+    "selected": [
+      "iou",
+      "normalized_name",
+      "valid_box"
+    ]
+  },
+  "legacy_bbox.py": {
+    "sha256": "dafe0ee71553383945b2974fbfe56de0094ede28863e9e8a66dfd8fa6dc67836",
+    "selected": [
+      "ANY_NUMERIC_BOX",
+      "BOX_TEXT",
+      "BRACKETED_ENTRY",
+      "COORDINATE_MODES",
+      "NUMBER",
+      "PLAIN_ENTRY",
+      "POTENTIAL_ENTRY",
+      "SCORER_VERSION",
+      "maximum_matches",
+      "parse_legacy_objects"
+    ]
+  }
+}

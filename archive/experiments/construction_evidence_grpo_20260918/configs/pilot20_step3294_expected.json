@@ -1,0 +1,16 @@
+{
+  "samples": 20,
+  "assessment_correct": 16,
+  "related_structure_pass": 20,
+  "raw_situation_exact": 16,
+  "annotated_gt": 46,
+  "name_iou_05_matched": 41,
+  "name_iou_075_matched": 39,
+  "situation_bbox_center_pass": 18,
+  "factuality_valid": 0,
+  "instance_link_valid": 0,
+  "situation_bbox_excluded_from_objective": true,
+  "all_invalid_dual_update_skipped": true,
+  "known_case_name_iou_matched": 2,
+  "known_case_annotated_gt": 3
+}

@@ -1,0 +1,12 @@
+{
+  "provider": "openai_responses",
+  "base_url": "https://api.openai.com/v1",
+  "api_key_env": "OPENAI_API_KEY",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "none",
+  "max_output_tokens": 1024,
+  "timeout_seconds": 120,
+  "transport_retries": 0,
+  "user_selected": "2026-09-27",
+  "paper_judge_reproduction": false
+}

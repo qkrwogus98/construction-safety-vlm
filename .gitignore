@@ -1,0 +1,51 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+# Generated interpreter/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+._*
+# Research data, model artifacts, and operational outputs
+data/
+datasets/
+models/
+runs/
+checkpoints/
+server_evidence/
+verification_local/
+configs/local/
+*.jsonl
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.zip
+*.tar
+*.gz
+*.log
+
+# Private preparation notes remain local; only the code README is shared.
+*.[mM][dD]
+*.[mM][aA][rR][kK][dD][oO][wW][nN]
+*.mdown
+*.mkd
+*.mkdn
+*.mdx
+!/README.md

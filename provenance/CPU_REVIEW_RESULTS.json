@@ -1,0 +1,239 @@
+{
+  "audit_date_kst": "2026-12-04",
+  "written_utc": "2026-12-04T12:47:56.621241+00:00",
+  "scope": "Existing CPU tests in isolated subprocesses with outbound socket guards; no model loading, GPU training, API inference or dependency installation.",
+  "total_passed": 1037,
+  "nonvest_passed": 487,
+  "vest_passed": 550,
+  "passing_suites": 27,
+  "suites": [
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_optimized_20260923",
+      "tests_passed": 20,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_g3_20260925",
+      "tests_passed": 18,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_b_conditional_20260926",
+      "tests_passed": 19,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_g2_assessment_ce_20260930",
+      "tests_passed": 43,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_g2_assessment_ce_continuation_20261003",
+      "tests_passed": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_g2_assessment_credit_20261001",
+      "tests_passed": 52,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_care_v2_token_routing_20261029",
+      "tests_passed": 85,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_answer_only_grpo_20261104",
+      "tests_passed": 38,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_grpo_continuation_20260928",
+      "tests_passed": 9,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_20260921",
+      "tests_passed": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_fast_20260921",
+      "tests_passed": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_iou_grpo_fullval_20260923",
+      "tests_passed": 13,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_state_grpo_20260920",
+      "tests_passed": 17,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_evidence_grpo_20260918",
+      "tests_passed": 16,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_situation_focus_20260921",
+      "tests_passed": 6,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_g2_papo_20260930",
+      "tests_passed": 43,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "construction_g5_batch_generation_20261001",
+      "tests_passed": 69,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "backend_test_rewards.py",
+      "tests_passed": 16,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "grounded",
+      "suite": "backend_test_objective.py",
+      "tests_passed": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_grpo_bbox_choice_pilot50_20261008__tests__test_all.py",
+      "tests_passed": 16,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_grpo_gpt6sol_continue_20261008__tests__test_all.py",
+      "tests_passed": 145,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_grpo_gpt6sol_continue_20261008__tools__test_checkpoint_cadence.py",
+      "tests_passed": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_grpo_gpt6sol_pilot50_20261008__tests__test_all.py",
+      "tests_passed": 138,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_grpo_pilot50_20261006__tests__test_all.py",
+      "tests_passed": 135,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_reimplementation_20260926__tests__test_all.py",
+      "tests_passed": 37,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_sft_fulltrain_20261005__tools__test_selection.py",
+      "tests_passed": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "group": "vest",
+      "suite": "construction_vest_training_20261003__tests__test_all.py",
+      "tests_passed": 73,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "not_executed": [
+    {
+      "module": "archive/experiments/construction_vest_grpo_gpt6sol_continue_20261008/tools/test_judge_retry.py",
+      "test_methods": 7,
+      "reason": "openai SDK missing in local environment; import-time loader error; not counted as passed"
+    }
+  ],
+  "source_collection_repairs": [
+    "archive/experiments/construction_g2_assessment_ce_continuation_20261003/verification/original_objective.py",
+    "archive/experiments/construction_care_v2_token_routing_20261029/tests/fixtures/g5_batched_3epoch_1024.json"
+  ],
+  "papo_environment": "PAPO_BACKEND_PATH points to the included archive/experiments/construction_qwen3vl_grpo_20260917; previously skipped real objective test passed."
+}

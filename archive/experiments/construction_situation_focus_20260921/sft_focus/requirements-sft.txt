@@ -1,0 +1,13 @@
+# Minimal direct dependencies for this single-image SDPA/LoRA wrapper.
+# Complete installed dependency lock: ../reports/pip-freeze.txt on the server.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0+cu128
+torchvision==0.25.0+cu128
+transformers==5.3.0
+peft==0.18.1
+accelerate==1.13.0
+pillow==12.1.1
+huggingface-hub==1.7.2
+pytest==8.4.2
+bert-score==0.3.13
+openai==3.14.1

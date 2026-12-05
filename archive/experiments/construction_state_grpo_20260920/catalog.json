@@ -1,0 +1,46 @@
+{
+  "version": "state_template_v1",
+  "scope": "Ten source scenario pairs; human must verify the FULL state claim. This is not an instance or relation verifier.",
+  "attributes": [
+    {"attribute": "system_scaffold_platform_installation", "guidance": "Proper installation requires visible evidence of the relevant installation requirement; partial underside views may be unreviewable.", "values": {
+      "proper": {"scenarios": ["Y-01"], "phrases": ["system scaffold work platform properly installed", "system scaffold work platform is properly installed"]},
+      "improper": {"scenarios": ["N-01"], "phrases": ["improper installation of system scaffold work platform", "system scaffold work platform is improperly installed"]}
+    }},
+    {"attribute": "hinged_platform_cover_position", "guidance": "Judge the visible cover position, without claiming structural compliance.", "values": {
+      "closed": {"scenarios": ["Y-02"], "phrases": ["hinged platform cover is properly closed", "hinged platform cover is closed"]},
+      "open": {"scenarios": ["N-02"], "phrases": ["hinged platform cover left open", "hinged platform cover is open"]}
+    }},
+    {"attribute": "opening_cover_installation", "guidance": "If the relevant fastening or support is invisible, mark unreviewable.", "values": {
+      "proper": {"scenarios": ["Y-03"], "phrases": ["opening cover properly installed", "opening cover is properly installed"]},
+      "improper": {"scenarios": ["N-03"], "phrases": ["improper opening cover installation", "opening cover is improperly installed"]}
+    }},
+    {"attribute": "opening_railing_condition", "guidance": "Use defective when a relevant defect is visible; installed means an installed rail without a visible defect in the depicted criterion. If that criterion cannot be checked, mark unreviewable. This does not certify all compliance.", "values": {
+      "installed": {"scenarios": ["Y-04"], "phrases": ["safety railing installed at opening", "safety railing is installed at the opening"]},
+      "defective": {"scenarios": ["N-04"], "phrases": ["defective safety railing at opening", "safety railing at the opening is defective"]}
+    }},
+    {"attribute": "edge_railing_condition", "guidance": "Both relevant edge context and railing condition must be visually established. Incomplete horizontal rails alone do not establish the fall context.", "values": {
+      "installed": {"scenarios": ["Y-05"], "phrases": ["safety railing installed at edge", "safety railing is installed at the edge"]},
+      "defective": {"scenarios": ["N-05"], "phrases": ["defective safety railing at edge", "safety railing at the edge is defective"]}
+    }},
+    {"attribute": "vertical_safety_net_condition", "guidance": "Check visible netting and relevant defect; broad installation quality can be unreviewable.", "values": {
+      "installed": {"scenarios": ["Y-06"], "phrases": ["vertical safety net installed at edge", "vertical safety net is installed at the edge"]},
+      "defective": {"scenarios": ["N-06"], "phrases": ["defective vertical safety net at edge", "vertical safety net at the edge is defective"]}
+    }},
+    {"attribute": "mobile_scaffold_railing_condition", "guidance": "Check the depicted mobile scaffold rail; mark unreviewable if multiple scaffolds make the primary target ambiguous.", "values": {
+      "installed": {"scenarios": ["Y-07"], "phrases": ["safety railing installed on mobile scaffold", "safety railing is installed on the mobile scaffold"]},
+      "defective": {"scenarios": ["N-07"], "phrases": ["defective safety railing on mobile scaffold", "safety railing on the mobile scaffold is defective"]}
+    }},
+    {"attribute": "entrance_canopy_condition", "guidance": "Judge the depicted protective canopy. Do not infer hidden fixings or regulatory compliance.", "values": {
+      "installed": {"scenarios": ["Y-13"], "phrases": ["protective canopy installed at entrance", "protective canopy is installed at the entrance"]},
+      "defective": {"scenarios": ["N-13"], "phrases": ["defective protective canopy at entrance", "protective canopy at the entrance is defective"]}
+    }},
+    {"attribute": "falling_object_net_condition", "guidance": "Judge visible catch-net condition. Do not infer unseen fastening strength.", "values": {
+      "installed": {"scenarios": ["Y-14"], "phrases": ["falling object safety net installed", "falling object safety net is installed"]},
+      "defective": {"scenarios": ["N-14"], "phrases": ["defective falling object safety net", "falling object safety net is defective"]}
+    }},
+    {"attribute": "pump_truck_outrigger_condition", "guidance": "Check visible outrigger deployment or defect; hidden ground stability is not established.", "values": {
+      "deployed": {"scenarios": ["Y-45"], "phrases": ["concrete pump truck safety outriggers deployed", "concrete pump truck safety outriggers are deployed"]},
+      "defective": {"scenarios": ["N-45"], "phrases": ["defective concrete pump truck safety outriggers", "concrete pump truck safety outriggers are defective"]}
+    }}
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "version": "vest_native_training_common_evaluation_direction_20260927",
+  "status": "user_approved_direction_implementation_partial",
+  "document_role": "Design contract, not consumed by the current evaluator",
+  "training_output_changes_for_evaluation": false,
+  "evaluation_iou_used_as_training_reward": false,
+  "reference_dataset": "Same existing train/validation/test split as the construction experiments",
+  "classification": {
+    "mapping": {"Exist": "abnormal", "Not exist": "normal"},
+    "metrics": ["assessment_accuracy", "macro_f1", "normal_recall", "abnormal_recall"],
+    "invalid_prediction_policy": "Keep in the full denominator",
+    "implementation": "available"
+  },
+  "situation_region": {
+    "prediction": "Exact union of native pre-reflection evidence boxes",
+    "reference": "Existing coarse situation GT, with the same image-boundary preprocessing as Focus SFT",
+    "metric": "Sample-level union IoU, macro-averaged over annotated images",
+    "interpretation": "Auxiliary coarse-overlap comparison; VEST evidence and our situation region may differ in intended extent",
+    "implementation": "available_as_diagnostic; current warmup config marks primary grounding as not applicable"
+  },
+  "bertscore": {
+    "metrics": ["raw_f1", "rescaled_f1"],
+    "reference": "Existing GT Situation",
+    "encoder_and_scoring_settings": "Reuse the existing frozen BERTScore settings",
+    "candidate_scope": null,
+    "scope_requirement": "Freeze a deterministic native explanation extraction before scoring; no GT-conditioned sentence selection or generated summarization",
+    "interpretation": "Report the native explanation scope; do not relabel as our Situation-only output task",
+    "implementation": "pending_adapter_and_text_scope_freeze"
+  },
+  "gpt_overall": {
+    "scale": [1, 2, 3, 4, 5],
+    "criteria": "Reuse our image-based assessment and evidence-quality criteria with an explicit VEST output adapter",
+    "scope_requirement": "Freeze candidate text scope before evaluation and retain complete native output for audit",
+    "timing": "Separate post-test evaluation",
+    "automatic_api_calls": false,
+    "implementation": "pending_adapter"
+  },
+  "named_object_metrics": {
+    "metrics": ["object_name_iou_recall_at_0.5", "object_name_iou_recall_at_0.75", "named_object_iou"],
+    "value": null,
+    "status": "not_applicable_to_native_output_without_name_box_correspondence",
+    "forbid_inventing_object_labels": true
+  },
+  "comparability": {
+    "decode_conditions": "Match evaluated split and generation settings; current test convention is greedy with a 1024-token cap",
+    "existing_validation_caveat": "Old G0/G1/G2 validation outputs used 640 tokens; do not call them identical decoding conditions",
+    "learning_effect": "Compare each method before and after GRPO as well as final models",
+    "claim_scope": "VEST-based reimplementation on our data/backbone, not reproduction of the original published score"
+  }
+}

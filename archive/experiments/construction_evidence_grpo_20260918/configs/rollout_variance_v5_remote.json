@@ -1,0 +1,67 @@
+{
+  "protocol": "reviewability_aware_rollout_variance_v1",
+  "sft_code": "/mnt/nvme0ssd/vlm_con_2/sft",
+  "sft_config": "/mnt/nvme0ssd/vlm_con_2/configs/experiment_a_situation_v5.json",
+  "adapter_path": "/mnt/nvme0ssd/vlm_con_2/runs/sft_lora_v5_val1024_emptyfix/checkpoint-3294",
+  "validation_jsonl": "/mnt/nvme0ssd/vlm_con_2/data/approved_v5_single_situation_types_normalized1000/validation.jsonl",
+  "selection_manifest": "/mnt/nvme0ssd/vlm_con_2/reports/validation200_manifest.json",
+  "review_csv": null,
+  "seed": 20260917,
+  "num_generations": 4,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "max_new_tokens": 512,
+  "max_length": 8192,
+  "cuda_memory_fraction": 0.35,
+  "locked_files": [
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/configs/experiment_a_situation_v5.json",
+      "sha256": "79e3ba7d1e130b9c92d3bc584bd0bc28edc2dbd26b9b17f9ce60540ab440bf7e"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/reports/model_lock.json",
+      "sha256": "53ab2b5b2a6a5ef49aa5e795c6042184e39db6c5821e2d2c9bc07a4c8d0be12d"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/reports/validation200_manifest.json",
+      "sha256": "491cf4b8a506e149ca60983fe96858b39f52ebd006aa9a78501060fc9a0c6dc3"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/data/approved_v5_single_situation_types_normalized1000/validation.jsonl",
+      "sha256": "f03154466c7399f52a9309a86fe5aa0f62c7c9e6f350b7433a5c5e25083bcfa2"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/runs/sft_lora_v5_val1024_emptyfix/checkpoint-3294/adapter_config.json",
+      "sha256": "7b9798374e7a1f93c1cd295146177b7b54a798981f8d404df7e9b3f4c2fb82be"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/runs/sft_lora_v5_val1024_emptyfix/checkpoint-3294/adapter_model.safetensors",
+      "sha256": "2af7d34372e3c04e4dfc47373c6955d334f3676e437cdf3bacb2e847079a626c"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/object_matching_v2.py",
+      "sha256": "f9ebc122935708dcaaf2c8ca16738020d66bf3ef6e6318b483262db21ebbb426"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/common.py",
+      "sha256": "f617d32e730eadb2d225b6171a4da17f0590472675382aab30f103b36f685cc8"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/modeling.py",
+      "sha256": "0ddfc4c05ac80e35f48b58d5f45532cd596da071bc4c19437aad45ff9ba3ce8e"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/object_ontology_v2.json",
+      "sha256": "5673ce64b83d738e673cb2bebb8dec1412b5aa50a6030209c4adbfbd79583e54"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/situation_prompt_v5.py",
+      "sha256": "31095d8078637ecfddc4a0c4b11942ba0b5e2c72a3aca2a72b5b33024c6293ce"
+    },
+    {
+      "path": "/mnt/nvme0ssd/vlm_con_2/sft/situation_prompt_v4.py",
+      "sha256": "4ca713d3b8b0e31c07307e975b23321198808b7e4a6d5adc7a85d28b176b4e05"
+    }
+  ]
+}

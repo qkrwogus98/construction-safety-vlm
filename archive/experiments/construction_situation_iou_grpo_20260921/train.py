@@ -1,0 +1,388 @@
+"""Direct PyTorch GRPO comparison for raw-sum versus separately normalized IoU rewards."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import math
+import os
+from pathlib import Path
+import random
+import signal
+import subprocess
+import sys
+import time
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+from core import (
+    ARMS,
+    COMPONENTS,
+    discordance_rate,
+    group_advantages,
+    rollout_seed,
+    score_components,
+    select_validation,
+    stable_order,
+)
+
+STOP = False
+
+
+def request_stop(_signum, _frame):
+    """Request a checkpoint after the current optimizer step finishes."""
+    global STOP
+    STOP = True
+
+
+def canonical_hash(value) -> str:
+    """Hash structured identity independently of JSON indentation."""
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def sha256(path: Path) -> str:
+    """Hash one file incrementally for immutable run identities."""
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def write_json(path: Path, value) -> None:
+    """Write an artifact atomically on the same filesystem."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
+    temporary.replace(path)
+
+
+def log(event: str, **values) -> None:
+    """Emit machine-readable progress that the outer launcher persists with tee."""
+    from datetime import datetime, timezone
+    print(json.dumps({"time": datetime.now(timezone.utc).isoformat(), "event": event, **values}, ensure_ascii=False), flush=True)
+
+
+def load_rows(path: Path) -> list[dict]:
+    """Read strict JSONL and reject duplicate sample identifiers."""
+    rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    ids = [row["id"] for row in rows]
+    if not rows or len(ids) != len(set(ids)):
+        raise ValueError(f"Empty or duplicate-ID dataset: {path}")
+    return rows
+
+
+def load_runtime(config: dict):
+    """Load the frozen backend first, then expose focus-SFT evaluation utilities."""
+    backend_path = str(Path(config["training_backend"]).resolve())
+    sft_path = str(Path(config["sft_code"]).resolve())
+    sys.path.insert(0, backend_path)
+    import train_grpo as backend
+    from objective import grpo_loss
+    sys.path.insert(0, sft_path)
+    from rewards import score_response as object_scorer
+    from focus_contract import parse_focus_response
+    from situation_prompt_v5 import parse_structure
+    from modeling import audit_training_scope, load_processor
+    from object_matching_v2 import ObjectOntology
+    return backend, grpo_loss, object_scorer, parse_focus_response, parse_structure, audit_training_scope, load_processor, ObjectOntology
+
+
+def validate_config(config: dict, mode: str) -> None:
+    """Reject changes that would make the two arms incomparable or unsafe to run."""
+    if config.get("arm") not in ARMS:
+        raise ValueError("arm must be raw_sum or separate_norm")
+    if (config.get("temperature"), config.get("top_p"), config.get("top_k")) != (1.0, 1.0, 0):
+        raise ValueError("Likelihood-correct sampling requires T=1, top_p=1, top_k=0")
+    if set(config.get("reward_weights", {})) != set(COMPONENTS):
+        raise ValueError("Every reward component needs one explicit weight")
+    if any(not math.isfinite(value) or value < 0 for value in config["reward_weights"].values()):
+        raise ValueError("Reward weights must be finite and nonnegative")
+    for key in ("profile_steps", "train_steps", "prompts_per_step", "num_generations", "max_new_tokens", "save_steps", "monitor_samples"):
+        if not isinstance(config.get(key), int) or config[key] < 1:
+            raise ValueError(f"Positive integer required: {key}")
+    if config["num_generations"] < 2 or config["monitor_samples"] % 2:
+        raise ValueError("Need G>=2 and an even validation monitor size")
+    for key in ("learning_rate", "max_grad_norm", "cuda_memory_fraction"):
+        if not math.isfinite(config.get(key, -1)) or config[key] <= 0:
+            raise ValueError(f"Positive finite value required: {key}")
+    if not 0 < config["clip"] < 1 or config["beta"] < 0 or config["weight_decay"] < 0:
+        raise ValueError("Invalid optimizer or GRPO loss settings")
+    if mode == "train" and not config.get("profile_report"):
+        raise ValueError("Training requires a real GPU profile report")
+
+
+def build_identity(config: dict) -> tuple[dict, list[dict], list[dict]]:
+    """Bind code, full data, initial focus-SFT adapter and runtime versions."""
+    dataset = Path(config["dataset_dir"])
+    manifest = json.loads((dataset / "manifest.json").read_text())
+    for split in ("train", "validation", "test"):
+        if sha256(dataset / f"{split}.jsonl") != manifest["export_sha256"][split]:
+            raise ValueError(f"Changed dataset split: {split}")
+    if sha256(dataset / "contract.json") != manifest["contract_sha256"]:
+        raise ValueError("Changed focus dataset contract")
+    sft_report = json.loads(Path(config["sft_training_report"]).read_text())
+    if not sft_report.get("success") or sft_report.get("optimizer_steps") != 3294:
+        raise ValueError("Completed 3,294-step focus SFT report is required")
+    adapter = Path(config["adapter_path"])
+    adapter_hashes = {name: sha256(adapter / name) for name in ("adapter_config.json", "adapter_model.safetensors")}
+    root = Path(__file__).resolve().parent
+    backend = Path(config["training_backend"])
+    sft = Path(config["sft_code"])
+    code = {str(path): sha256(path) for path in sorted(root.glob("*.py"))}
+    code.update({str(path): sha256(path) for path in sorted(backend.glob("*.py"))})
+    for name in ("common.py", "modeling.py", "focus_contract.py", "situation_prompt_v5.py",
+                 "situation_prompt_v4.py", "object_matching_v2.py", "object_ontology_v2.json"):
+        code[str(sft / name)] = sha256(sft / name)
+    identity = {
+        "config_without_arm_and_profile_path": {key: value for key, value in config.items()
+                                                 if key not in {"arm", "profile_report"}},
+        "dataset_manifest_sha256": sha256(dataset / "manifest.json"),
+        "dataset_counts": manifest["counts"],
+        "focus_sft_training_report_sha256": sha256(Path(config["sft_training_report"])),
+        "initial_adapter_files_sha256": adapter_hashes,
+        "code": code,
+        "packages": {name: importlib.metadata.version(name) for name in
+                     ("torch", "transformers", "peft", "numpy", "Pillow")},
+    }
+    train, validation = load_rows(dataset / "train.jsonl"), load_rows(dataset / "validation.jsonl")
+    if {row["id"] for row in train} & {row["id"] for row in validation}:
+        raise ValueError("Train/validation ID overlap")
+    return identity, train, validation
+
+
+def sample_seed(torch, seed: int) -> None:
+    """Reset Python and CUDA RNG for one deterministic rollout candidate."""
+    random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+
+
+def evaluate(model, processor, rows, runtime, ontology, config, output: Path, step: int) -> dict:
+    """Greedily evaluate the fixed monitor and retain every raw answer for review."""
+    backend, _, object_scorer, focus_parser, structure_parser, _, _, _ = runtime
+    records = []
+    started = time.perf_counter()
+    with backend.evaluation_rng():
+        for index, row in enumerate(rows, 1):
+            prefix = backend.prompt_inputs(processor, row)
+            ids, answer, terminated = backend.sample(model, processor, prefix, config["max_new_tokens"], False)
+            rewards = score_components(answer, row, ontology, object_scorer, focus_parser, structure_parser)
+            records.append({"id": row["id"], "scenario": row["scenario"], "answer": answer,
+                            "terminated": terminated, "tokens": len(ids),
+                            "hit_token_budget": len(ids) >= config["max_new_tokens"], "rewards": rewards})
+            log("validation_progress", step=step, done=index, total=len(rows), id=row["id"])
+            del prefix, ids
+    means = {name: sum(record["rewards"][name] for record in records) / len(records) for name in COMPONENTS}
+    result = {"step": step, "samples": len(records), "means": means,
+              "assessment_correct_high_situation_iou": sum(
+                  record["rewards"]["assessment"] == 1 and record["rewards"]["situation_iou"] >= .75
+                  for record in records),
+              "semantic_state_factuality_evaluated": False,
+              "seconds": time.perf_counter() - started, "records": records}
+    write_json(output / "validation" / f"step-{step:06d}.json", result)
+    log("validation_complete", step=step, **means)
+    return result
+
+
+def main() -> None:
+    """Profile or train one arm with resumable checkpoints and exhaustive step logs."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--mode", choices=("preflight", "profile", "train"), required=True)
+    parser.add_argument("--resume", action="store_true")
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text())
+    validate_config(config, args.mode)
+    identity, train_rows, validation_rows = build_identity(config)
+    horizon = config["profile_steps"] if args.mode == "profile" else config["train_steps"]
+    if horizon * config["prompts_per_step"] > len(train_rows):
+        raise ValueError("The initial comparison must not repeat a training image")
+    monitor = select_validation(validation_rows, config["monitor_samples"], config["seed"])
+    preflight = {"arm": config["arm"], "mode": args.mode, "train_pool": len(train_rows),
+                 "planned_unique_train_images": horizon * config["prompts_per_step"],
+                 "validation_monitor_ids": [row["id"] for row in monitor],
+                 "normalization": "one normalization after raw sum" if config["arm"] == "raw_sum"
+                                  else "component-wise normalization before weighted sum",
+                 "situation_bbox_object_gate": False, "semantic_state_factuality_reward": False}
+    if args.mode == "preflight":
+        args.output.mkdir(parents=True, exist_ok=False)
+        write_json(args.output / "IDENTITY.json", identity)
+        write_json(args.output / "PREFLIGHT.json", preflight)
+        log("preflight_complete", **preflight)
+        return
+
+    if os.environ.get("PYTHONHASHSEED") != str(config["seed"]):
+        raise ValueError(f"Launch with PYTHONHASHSEED={config['seed']}")
+    runtime = load_runtime(config)
+    backend, grpo_loss, object_scorer, focus_parser, structure_parser, audit_scope, load_processor, Ontology = runtime
+    import torch
+    from transformers import set_seed
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1 or not torch.cuda.is_bf16_supported():
+        raise ValueError("Expose exactly one BF16-capable GPU")
+    torch.cuda.set_per_process_memory_fraction(config["cuda_memory_fraction"], 0)
+    set_seed(config["seed"])
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.enable_flash_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(False)
+    torch.backends.cuda.enable_math_sdp(True)
+    identity.update({"gpu": torch.cuda.get_device_name(0), "cuda": torch.version.cuda})
+    if args.mode == "train":
+        profile = json.loads(Path(config["profile_report"]).read_text())
+        if not profile.get("success") or profile.get("identity") != identity or not profile.get("reached_horizon"):
+            raise ValueError("Matching successful GPU profile is required")
+    run_hash = canonical_hash({"identity": identity, "arm": config["arm"], "mode": args.mode, "horizon": horizon})
+    output = args.output.resolve()
+    start_step, state, adapter = 0, None, Path(config["adapter_path"])
+    if output.exists() and not args.resume:
+        raise FileExistsError("Output exists; pass --resume or choose a fresh path")
+    if args.resume:
+        if json.loads((output / "identity.json").read_text()) != identity:
+            raise ValueError("Resume identity changed")
+        adapter = output / json.loads((output / "LATEST.json").read_text())["checkpoint"]
+        start_step = backend.verify_checkpoint(adapter, run_hash)
+        state = torch.load(adapter / "state.pt", map_location="cpu", weights_only=False)
+        if state["step"] != start_step:
+            raise ValueError("Checkpoint optimizer step mismatch")
+    output.mkdir(parents=True, exist_ok=True)
+    write_json(output / "identity.json", identity)
+    write_json(output / "PREFLIGHT.json", preflight)
+    write_json(output / "run_control.json", {"arm": config["arm"], "mode": args.mode,
+                                               "horizon": horizon, "run_hash": run_hash})
+    snapshot = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,used_memory", "--format=csv,noheader"],
+                              text=True, capture_output=True)
+    write_json(output / "gpu_context.json", {"returncode": snapshot.returncode, "processes": snapshot.stdout})
+    source_config = json.loads(Path(config["sft_config"]).read_text())
+    processor = load_processor(source_config)
+    ontology = Ontology.load(Path(config["sft_code"]) / "object_ontology_v2.json")
+    model = backend.load_policy(source_config, adapter, True)
+    reference = backend.load_policy(source_config, Path(config["adapter_path"]), False)
+    trainables = [parameter for parameter in model.parameters() if parameter.requires_grad]
+    optimizer = torch.optim.AdamW(trainables, lr=config["learning_rate"],
+                                  weight_decay=config["weight_decay"], foreach=False)
+    if state:
+        optimizer.load_state_dict(state["optimizer"])
+        backend.restore_rng(state["rng"])
+    else:
+        set_seed(config["seed"])
+        backend.save_checkpoint(output, model, optimizer, 0, run_hash)
+    ordered = stable_order(train_rows, config["seed"])
+    if args.mode == "profile":
+        hard = sorted(train_rows, key=lambda row: (len(row["answer"]), row["width"] * row["height"]), reverse=True)
+        ordered = list({row["id"]: row for row in hard[:16] + ordered}.values())
+    signal.signal(signal.SIGINT, request_stop)
+    signal.signal(signal.SIGTERM, request_stop)
+    if args.mode == "train" and start_step == 0:
+        evaluate(model, processor, monitor, runtime, ontology, config, output, 0)
+    torch.cuda.reset_peak_memory_stats()
+    durations = []
+    log("grpo_start", arm=config["arm"], mode=args.mode, start_step=start_step, horizon=horizon,
+        prompts_per_step=config["prompts_per_step"], generations=config["num_generations"])
+    step = start_step
+    for index in range(start_step, horizon):
+        started = time.perf_counter()
+        optimizer.zero_grad(set_to_none=True)
+        step_records, losses, ratio_differences = [], [], []
+        for offset in range(config["prompts_per_step"]):
+            row = ordered[index * config["prompts_per_step"] + offset]
+            if sha256(Path(row["image"])) != row["image_sha256"]:
+                raise ValueError(f"Image changed: {row['id']}")
+            prefix = backend.prompt_inputs(processor, row)
+            if prefix["input_ids"].shape[1] + config["max_new_tokens"] > source_config["max_length"]:
+                raise ValueError("Prompt plus generation budget exceeds max_length")
+            completions, rewards = [], []
+            for generation in range(1, config["num_generations"] + 1):
+                seed = rollout_seed(config["seed"], index + 1, row["id"], generation)
+                sample_seed(torch, seed)
+                ids, answer, terminated = backend.sample(model, processor, prefix, config["max_new_tokens"], True)
+                if len(ids) == 0:
+                    raise ValueError("Empty rollout")
+                reward = score_components(answer, row, ontology, object_scorer, focus_parser, structure_parser)
+                with torch.no_grad():
+                    old = backend.response_log_probs(model, prefix, ids, source_config["max_length"]).detach().cpu()
+                    reference_logp = backend.response_log_probs(reference, prefix, ids, source_config["max_length"]).detach().cpu()
+                completions.append({"ids": ids.cpu(), "answer": answer, "terminated": terminated,
+                                    "tokens": len(ids), "hit_token_budget": len(ids) >= config["max_new_tokens"],
+                                    "seed": seed, "old": old, "reference": reference_logp})
+                rewards.append(reward)
+                log("rollout_complete", arm=config["arm"], step=index + 1, id=row["id"],
+                    generation=generation, tokens=len(ids), **reward)
+            advantages, normalization = group_advantages(rewards, config["arm"], config["reward_weights"])
+            conflicts = {
+                "assessment_vs_situation": discordance_rate(rewards, "assessment", "situation_iou"),
+                "object_vs_situation": discordance_rate(rewards, "object_iou", "situation_iou"),
+            }
+            model.train()
+            responses = []
+            for completion, reward, advantage in zip(completions, rewards, advantages):
+                current = backend.response_log_probs(model, prefix, completion["ids"].to("cuda"), source_config["max_length"])
+                old, reference_logp = completion["old"].to("cuda"), completion["reference"].to("cuda")
+                ratio_differences.append(float((current.detach() - old).abs().max()))
+                loss, diagnostics = grpo_loss(current, old, reference_logp, advantage,
+                                              config["clip"], config["beta"])
+                (loss / (config["prompts_per_step"] * config["num_generations"])).backward()
+                losses.append(float(loss.detach()))
+                responses.append({"answer": completion["answer"], "terminated": completion["terminated"],
+                                  "tokens": completion["tokens"],
+                                  "hit_token_budget": completion["hit_token_budget"], "seed": completion["seed"],
+                                  "rewards": reward, "advantage": advantage, **diagnostics})
+                del current, old, reference_logp, loss
+            step_records.append({"id": row["id"], "scenario": row["scenario"], "responses": responses,
+                                 "normalization": normalization, "conflicts": conflicts})
+            del prefix, completions
+        audit_scope(model, "llm_lora", gradients=True)
+        gradient_norm = torch.nn.utils.clip_grad_norm_(trainables, config["max_grad_norm"], error_if_nonfinite=True)
+        if float(gradient_norm) == 0.0:
+            raise ValueError("No policy gradient signal")
+        optimizer.step()
+        torch.cuda.synchronize()
+        step = index + 1
+        seconds = time.perf_counter() - started
+        durations.append(seconds)
+        component_signal = {name: sum(record["normalization"]["component_std"][name] > 0
+                                      for record in step_records) for name in COMPONENTS}
+        record = {"step": step, "seconds": seconds, "arm": config["arm"],
+                  "mean_loss": sum(losses) / len(losses), "gradient_norm": float(gradient_norm),
+                  "old_current_logprob_max_difference": max(ratio_differences),
+                  "component_signal_groups": component_signal,
+                  "raw_total_signal_groups": sum(record["normalization"]["raw_total_std"] > 0 for record in step_records),
+                  "hit_token_budget_rollouts": sum(response["hit_token_budget"] for item in step_records
+                                                   for response in item["responses"]),
+                  "peak_allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
+                  "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30,
+                  "records": step_records}
+        write_json(output / "steps" / f"step-{step:06d}.json", record)
+        log("grpo_step_complete", **{key: value for key, value in record.items() if key != "records"})
+        stopping = STOP
+        if step % config["save_steps"] == 0 or step == horizon or stopping or args.mode == "profile":
+            backend.save_checkpoint(output, model, optimizer, step, run_hash)
+        if stopping:
+            break
+    if args.mode == "train" and step == horizon:
+        evaluate(model, processor, monitor, runtime, ontology, config, output, step)
+    report = {"success": step == horizon, "reached_horizon": step == horizon, "identity": identity,
+              "arm": config["arm"], "mode": args.mode, "step": step, "horizon": horizon,
+              "mean_step_seconds": sum(durations) / len(durations) if durations else None,
+              "estimated_50_step_hours": (sum(durations) / len(durations) * 50 / 3600) if durations else None,
+              "peak_allocated_gib": torch.cuda.max_memory_allocated() / 2**30,
+              "peak_reserved_gib": torch.cuda.max_memory_reserved() / 2**30,
+              "situation_bbox_object_gate": False, "semantic_state_factuality_reward": False,
+              "trl_used": False, "training_pool_size": len(train_rows),
+              "unique_training_images_presented": step * config["prompts_per_step"]}
+    write_json(output / ("profile_report.json" if args.mode == "profile" else "REPORT.json"), report)
+    log("grpo_run_complete" if report["success"] else "grpo_run_stopped", **{k: v for k, v in report.items() if k != "identity"})
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as error:
+        print(json.dumps({"event": "situation_iou_grpo_failed", "error": type(error).__name__,
+                          "reason": str(error)}, ensure_ascii=False), flush=True)
+        raise

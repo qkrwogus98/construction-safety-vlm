@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "prepared_date_local": "2026-12-05",
+  "scope": "Canonical implementation derivation. Archive bytes remain covered separately by SOURCE_MANIFEST.json. Canonical hashes describe this refactor snapshot, not historical server run identity.",
+  "semantic_boundary": "CPU behavioral/gradient checks cover selected contracts. This source map alone proves no numerical equivalence, GPU reproduction, final-model lineage or authorship.",
+  "files": [
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/baseline_runtime.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/baseline/optimized_runtime.py",
+      "original_sha256": "fb8ae077df3b034a3d25257fd0ff6adf77f322e6c93f57907ddfa5dfc5c4a247",
+      "changes": "Relative rewards import; baseline optimizer behavior retained.",
+      "canonical_sha256": "4d5a69c1050d2663dfd86ba5b56d3e14ff9fc7d0452d5e6b3e41ea4f9a17aadc"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/batch_generation.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/batch_generation.py",
+      "original_sha256": "85004047e78460a1deb4de6f2e7e69d93f730282ebfa6ab2b804cd6f0caa36a0",
+      "changes": "Byte-identical batching support.",
+      "canonical_sha256": "85004047e78460a1deb4de6f2e7e69d93f730282ebfa6ab2b804cd6f0caa36a0"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/checkpoint_catalog.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/checkpoint_catalog.py",
+      "original_sha256": "6cb5da801d8abc5a9604d3a0d22190a0b3b41faf1d3902a59cecab0d13ac3cf8",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "6cb5da801d8abc5a9604d3a0d22190a0b3b41faf1d3902a59cecab0d13ac3cf8"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/common.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/common.py",
+      "original_sha256": "f617d32e730eadb2d225b6171a4da17f0590472675382aab30f103b36f685cc8",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "f617d32e730eadb2d225b6171a4da17f0590472675382aab30f103b36f685cc8"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/credit_diagnostics.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/credit_diagnostics.py",
+      "original_sha256": "05ab4dc727a898ac91bdd6666fb5f70b08652a025fc2de6f2946edca5e4f800d",
+      "changes": "Byte-identical diagnostic aggregation.",
+      "canonical_sha256": "05ab4dc727a898ac91bdd6666fb5f70b08652a025fc2de6f2946edca5e4f800d"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/epoch_plan.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/epoch_plan.py",
+      "original_sha256": "191a8210eb23a6dcdb451a8456d76a2c7de776a7d0315d8fdcec7ed9fccc9ed5",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "82c841f2f4e65a3a797064c6cc44badbf844931bbef1b977f9a8910d86e5d46c"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/focus_contract.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/focus_contract.py",
+      "original_sha256": "af491ed7fe97e99034b3f2159fccf5e1f1471bba5f294885c21782237c2767ae",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "af491ed7fe97e99034b3f2159fccf5e1f1471bba5f294885c21782237c2767ae"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/model_backend.py",
+      "archive_path": "archive/experiments/construction_qwen3vl_grpo_20260917/train_grpo.py",
+      "original_sha256": "fa206485a3b6577209691da017c7c3c568f000a7d2ef32a6f5fd7ae9e48516d0",
+      "changes": "Retained CARE-used model/likelihood/RNG/checkpoint helpers; removed unused older standalone CLI/evaluator and path bootstrap; package-relative imports. Trailing empty lines after removed CLI normalized.",
+      "canonical_sha256": "dcc956ca9304246009ea5463e275341b24018d116833b03c6fd1e923a0e5b00b"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/object_matching_v2.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/object_matching_v2.py",
+      "original_sha256": "f9ebc122935708dcaaf2c8ca16738020d66bf3ef6e6318b483262db21ebbb426",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "f9ebc122935708dcaaf2c8ca16738020d66bf3ef6e6318b483262db21ebbb426"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/object_ontology_v2.json",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/object_ontology_v2.json",
+      "original_sha256": "5673ce64b83d738e673cb2bebb8dec1412b5aa50a6030209c4adbfbd79583e54",
+      "changes": "Byte-identical ontology required by the parser.",
+      "canonical_sha256": "5673ce64b83d738e673cb2bebb8dec1412b5aa50a6030209c4adbfbd79583e54"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/object_rewards.py",
+      "archive_path": "archive/experiments/construction_qwen3vl_grpo_20260917/rewards.py",
+      "original_sha256": "1c14c4c51e158244fd4ea557b2fdb14e49c3ba6293d97e3ed42df18d993c1adb",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "b9f432d121cae7ef13db91675dc1885adb69ff3ac5ac8484d63b839e1d83eb15"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/objective.py",
+      "archive_path": "archive/experiments/construction_qwen3vl_grpo_20260917/objective.py",
+      "original_sha256": "55fa0f293a848303fe44058c019be25bd0351a25446b2e93130e5567c9b02ebf",
+      "changes": "Byte-identical GRPO objective.",
+      "canonical_sha256": "55fa0f293a848303fe44058c019be25bd0351a25446b2e93130e5567c9b02ebf"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/recovery.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/recovery.py",
+      "original_sha256": "57bd3a3db260a7ed9ac403439f08ccbc1d5728f39a0319071c14b6318f6154e0",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "85b139762815ea3cfce8645b0f8f208300ab95f925fece08c3e50c9d97470b58"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/rescore_name_iou_v2.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/rescore_name_iou_v2.py",
+      "original_sha256": "2f7cc6e629857ed86ec84859dd7f89e454fa47f76c91964fff842b0c099e9fd7",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "c997eb54bea211d920754ee1b65a3885feef42aedc0272a9d18d0d10ff7434ea"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/runner.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/train.py",
+      "original_sha256": "b00ba552cde617ad4200760edf1aa6904c188d113d8ed88509de3b62068b2b49",
+      "changes": "Package imports replace legacy source injection. Config requires canonical-care-v1; identity hashes every packaged Python/ontology file under relative keys. External asset gates, profiling and checkpoint lifecycle retained; historical identity intentionally incompatible. Shared CLI wrapper emits timestamped failure logs for script, module and console entry points.",
+      "canonical_sha256": "4e4657133044629615bd15ac4cf24e916fdda95c5cffdb1e02c690273be8f488"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/situation_prompt_v4.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/situation_prompt_v4.py",
+      "original_sha256": "4ca713d3b8b0e31c07307e975b23321198808b7e4a6d5adc7a85d28b176b4e05",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "27991eb9afcc2a1de5e21f0bd1bcf044b19810e524cd17f514170b8722d93ac5"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/situation_prompt_v5.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/situation_prompt_v5.py",
+      "original_sha256": "31095d8078637ecfddc4a0c4b11942ba0b5e2c72a3aca2a72b5b33024c6293ce",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "e539b5ec4b52ef9e6bd7986ccb06f488c104813493539cccbb3ec98dcd26eb5d"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/summarize_credit_logs.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/summarize_credit_logs.py",
+      "original_sha256": "b8cef1dfa0fa3c25fd2d31f4e56c2256e9108df012e1c6f7195a10751f434419",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "b18842ebaec56b37388babf131f6541bbc3797ff29bdd81160c4856bddf5ccc1"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/_support/syntax_audit_v3.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/syntax_audit_v3.py",
+      "original_sha256": "2e54b5e098d7d8bef2144fcd0a4dfe40ced54d06888b7e3ea5a6929b414524da",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "71f96cefac352b4691655697456aec0ae24b834d2c86eb51b6f9052b448a13b6"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/assessment_loss.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/assessment_ce.py",
+      "original_sha256": "870ff069b727290c36c007a9aa5c82ee33e204eb157af5f049e0a2b24d46d256",
+      "changes": "Explanatory documentation; CE plan construction and loss arithmetic retained.",
+      "canonical_sha256": "0cb325f9e9ab69d9f5b9a05af9187c905248e8ef30fcd66cc7862c9a229d7339"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/credit_assignment.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/assessment_credit.py",
+      "original_sha256": "45378b58d6aa4d5fc985759a5b842276e8052b46429801396b776b6adcb06b3e",
+      "changes": "Relative imports and explanatory documentation; token-span and component decomposition behavior retained.",
+      "canonical_sha256": "be4e20d6efd6354ec25a276daffee39d96c5e1cabf75a96c134fd27a4964b2f4"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/data.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/prepare_focus_dataset.py",
+      "original_sha256": "d5adafb17e6f2e081d390b03743eb3956ee16434aa20f06d53e8cb1d50b8b09e",
+      "changes": "Package import replaces sys.path injection; data provenance hashes now name data.py and packaged focus contract; derivation arithmetic unchanged.",
+      "canonical_sha256": "3eddda8650dd1f6e2bfe851be95ee8730fdde5ac0dc8608d65e602cc2db76fff"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/evaluation.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/validation.py",
+      "original_sha256": "6e97570cb52f6e082dfd0d6fa1d0201b432b09bd92af887456416a9505845bcf",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "259eb9079fc3fcde0bf8660f3bcab4730c7f49d06910cd2d2b84e81eaf736974"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/modeling.py",
+      "archive_path": "archive/experiments/construction_situation_focus_20260921/sft_focus/modeling.py",
+      "original_sha256": "aba574bee45880a797a8d93e8a9105142b58037039be0296545984da86a948c8",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "c967862228bf20961ee752290c495cde9a41e9d92a551e914e7e5e22a3e070c2"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/rewards.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/core.py",
+      "original_sha256": "7fd81c552388abc483fd9316087590837b2d52a788afaf8c1dbb1d978c8aca8f",
+      "changes": "Relative package imports; mathematical implementation retained.",
+      "canonical_sha256": "851f8d0f15b6b0c4e2d0f25beb6f7becfb41af3385892a830382c8f17dceffd8"
+    },
+    {
+      "canonical_path": "src/construction_safety_vlm/trainer.py",
+      "archive_path": "archive/experiments/construction_g5_batch_generation_20261001/optimized_runtime.py",
+      "original_sha256": "1e288868643b4aa73e568349377943c0cd6adbf733ef406db664081413fae10e",
+      "changes": "Relative imports and documentation; baseline source loader replaced by lazy package import. Optimizer-window arithmetic retained.",
+      "canonical_sha256": "51f5d42b9f5363478028f86dc4ccc304e664319de52adc387b317be920c47170"
+    }
+  ],
+  "new_package_files": [
+    {
+      "path": "src/construction_safety_vlm/__init__.py",
+      "sha256": "1669c93b29b581f15a209a69c7aa354c8bef7693e7484171704fda5c751cbe28",
+      "purpose": "New package initialization; no historical algorithm."
+    },
+    {
+      "path": "src/construction_safety_vlm/_support/__init__.py",
+      "sha256": "57618f246c17226b3bb0845f1f9fdca9191d6e1a4fb852966b1ae07202783cc7",
+      "purpose": "New package initialization; no historical algorithm."
+    }
+  ],
+  "new_entrypoints": [
+    "scripts/prepare_data.py",
+    "scripts/train.py"
+  ],
+  "config_derivation": {
+    "path": "configs/main.json",
+    "source": "archive/experiments/construction_g5_batch_generation_20261001/configs/g5_batched_3epoch_1024.json",
+    "changes": "Historical numeric recipe, external asset placeholders, new implementation marker; obsolete external code path settings removed. A fresh profile is required."
+  }
+}

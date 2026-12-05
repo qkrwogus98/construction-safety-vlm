@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "recovered_date_local": "2026-12-05",
+  "scope": "Additional exact historical source versions recovered from local and server backups; current originals are not replaced.",
+  "files": [
+    {
+      "path": "archive/recovered_versions/assessment_credit_parser_v1_20261001/assessment_credit.py",
+      "source": "experiments/construction_g2_assessment_credit_20261001/revisions/parser_v1/source_snapshot.tar.gz/assessment_credit.py",
+      "sha256": "a58e0ab6c9b4f807848f304ef9d75501a4f87c9aaa6d46472b492cd6ea1f9130",
+      "bytes": 7869,
+      "source_archive": "experiments/construction_g2_assessment_credit_20261001/revisions/parser_v1/source_snapshot.tar.gz",
+      "source_archive_sha256": "c3f8845b1d571032dc27b64f4674f33ab5995a94356b5eeb30f8d409022e5ad3",
+      "member_path": "assessment_credit.py",
+      "recorded_run_source": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_credit_20261001/assessment_credit.py",
+      "matching_runs": [
+        "assessment_credit_gpu_verification_20261001",
+        "assessment_credit_preflight_20261001"
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; extracted bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/assessment_credit_parser_v1_20261001/optimized_runtime.py",
+      "source": "experiments/construction_g2_assessment_credit_20261001/revisions/parser_v1/source_snapshot.tar.gz/optimized_runtime.py",
+      "sha256": "c39a094b4e5b67d58835da7439fab646fb32bca46c64fe60fe7cf49f67e45127",
+      "bytes": 14266,
+      "source_archive": "experiments/construction_g2_assessment_credit_20261001/revisions/parser_v1/source_snapshot.tar.gz",
+      "source_archive_sha256": "c3f8845b1d571032dc27b64f4674f33ab5995a94356b5eeb30f8d409022e5ad3",
+      "member_path": "optimized_runtime.py",
+      "recorded_run_source": "/mnt/nvme0ssd/vlm_con_2/construction_g2_assessment_credit_20261001/optimized_runtime.py",
+      "matching_runs": [
+        "assessment_credit_gpu_verification_20261001",
+        "assessment_credit_preflight_20261001"
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; extracted bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/vest_before_data_preparation_20260927/check_judge.py",
+      "source": "mnt/nvme0ssd/vlm_con_2/construction_vest_reimplementation_20260926/verification/before_data_preparation_20260927/check_judge.py",
+      "sha256": "8dee685f60e2b793c9edb5ab853ba82a88d8da930ff2ac3136cfd717b5ab9df9",
+      "bytes": 8214,
+      "recorded_run_source": "check_judge.py",
+      "matching_runs": [
+        "vest_data_prepared_20260927",
+        "vest_data_repeat_20260927"
+      ],
+      "host_alias": "server",
+      "recovered_locations": [
+        {
+          "kind": "file",
+          "location": "/mnt/nvme0ssd/vlm_con_2/construction_vest_reimplementation_20260926/verification/before_data_preparation_20260927/check_judge.py",
+          "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_vest_reimplementation_20260926/verification/before_data_preparation_20260927/check_judge.py"
+        },
+        {
+          "kind": "file",
+          "location": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/construction_vest_reimplementation_20260926/verification/before_data_preparation_20260927/check_judge.py",
+          "remote_path": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/construction_vest_reimplementation_20260926/verification/before_data_preparation_20260927/check_judge.py"
+        }
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; source bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/sft_before_situation_v5_20260917/checkpoint_eval.py",
+      "source": "mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz/sft/checkpoint_eval.py",
+      "sha256": "75b21663d21286b64d4a48e3d30b607f7ba04b504eb6f3b7914a60148440b79e",
+      "bytes": 12664,
+      "recorded_run_source": "checkpoint_eval.py",
+      "matching_runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "host_alias": "server",
+      "recovered_locations": [
+        {
+          "kind": "tar_member",
+          "location": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/checkpoint_eval.py",
+          "archive_path": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/checkpoint_eval.py"
+        },
+        {
+          "kind": "tar_member",
+          "location": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/checkpoint_eval.py",
+          "archive_path": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/checkpoint_eval.py"
+        }
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; source bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/sft_before_situation_v5_20260917/monitor.py",
+      "source": "mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz/sft/monitor.py",
+      "sha256": "a017b2b90733f41c150d97ea986791451be25236d0f8e8f083e5cb30e62266c2",
+      "bytes": 17233,
+      "recorded_run_source": "monitor.py",
+      "matching_runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "host_alias": "server",
+      "recovered_locations": [
+        {
+          "kind": "tar_member",
+          "location": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/monitor.py",
+          "archive_path": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/monitor.py"
+        },
+        {
+          "kind": "tar_member",
+          "location": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/monitor.py",
+          "archive_path": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/monitor.py"
+        }
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; source bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/sft_before_situation_v5_20260917/periodic_bert.py",
+      "source": "mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz/sft/periodic_bert.py",
+      "sha256": "284899b0a0fac90fc5d9d4269805fb4a6f8fe0c77c30fba39e2b269b228f34fd",
+      "bytes": 4968,
+      "recorded_run_source": "periodic_bert.py",
+      "matching_runs": [
+        "eval_test_base_4b",
+        "eval_test_lora_final"
+      ],
+      "host_alias": "server",
+      "recovered_locations": [
+        {
+          "kind": "tar_member",
+          "location": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/periodic_bert.py",
+          "archive_path": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/periodic_bert.py"
+        },
+        {
+          "kind": "tar_member",
+          "location": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/periodic_bert.py",
+          "archive_path": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/periodic_bert.py"
+        }
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; source bytes unchanged."
+    },
+    {
+      "path": "archive/recovered_versions/sft_before_situation_v5_20260917/rescore_name_iou_v2.py",
+      "source": "mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz/sft/rescore_name_iou_v2.py",
+      "sha256": "445dd6596bd226b3305c4ad628d98b3302d649acce650426248e0ab30b36483f",
+      "bytes": 10159,
+      "recorded_run_source": "rescore_name_iou_v2.py",
+      "matching_runs": [
+        "eval_gpt51_test_full_syntax_v3_20260917",
+        "eval_test_base_syntax_v3_20260917",
+        "eval_test_lora_syntax_v3_20260917"
+      ],
+      "host_alias": "server",
+      "recovered_locations": [
+        {
+          "kind": "tar_member",
+          "location": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/rescore_name_iou_v2.py",
+          "archive_path": "/mnt/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/rescore_name_iou_v2.py"
+        },
+        {
+          "kind": "tar_member",
+          "location": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz::sft/rescore_name_iou_v2.py",
+          "archive_path": "/mnt/hdd1/backup/nvme0ssd/vlm_con_2/backups/before_situation_v5_20260917/sft.tar.gz",
+          "archive_sha256": "eec3647f3244ce130094e393f46697e0ef7ecfaf9baada385a0c85db212ff3fd",
+          "archive_bytes": 307546,
+          "member": "sft/rescore_name_iou_v2.py"
+        }
+      ],
+      "evidence": "Exact SHA-256 match to the recorded historical run identity; source bytes unchanged."
+    }
+  ]
+}

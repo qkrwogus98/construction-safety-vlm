@@ -1,0 +1,20 @@
+{
+  "source": "experiments/construction_g2_assessment_credit_20261001",
+  "source_sha256": {
+    "checkpoint_catalog.py": "6cb5da801d8abc5a9604d3a0d22190a0b3b41faf1d3902a59cecab0d13ac3cf8",
+    "recovery.py": "57bd3a3db260a7ed9ac403439f08ccbc1d5728f39a0319071c14b6318f6154e0",
+    "summarize_credit_logs.py": "b8cef1dfa0fa3c25fd2d31f4e56c2256e9108df012e1c6f7195a10751f434419",
+    "stop.py": "74bf39625fd0b467ba8003baba5e00fea57b1df99431eb81e3d33755e59b46b6",
+    "core.py": "7fd81c552388abc483fd9316087590837b2d52a788afaf8c1dbb1d978c8aca8f",
+    "verify_field_credit_gpu.py": "13de211c2993cceb41b3455117cfc3527ee0b894fabd8c42b85655d4d969e355",
+    "assessment_ce.py": "870ff069b727290c36c007a9aa5c82ee33e204eb157af5f049e0a2b24d46d256",
+    "train.py": "b0309d945636dab3a8a9ac4c581f8beacdd9a12c8617c010e3074e9076687feb",
+    "assessment_credit.py": "45378b58d6aa4d5fc985759a5b842276e8052b46429801396b776b6adcb06b3e",
+    "verify_cpu.py": "c66e625fa3472da221f3e1545879119803d6cbd72441fe221951cfc1ccc313ea",
+    "optimized_runtime.py": "c5832cd36e53334efe6a12dbeed5a5ff45382199394ddb4585248d548fc80727",
+    "epoch_plan.py": "191a8210eb23a6dcdb451a8456d76a2c7de776a7d0315d8fdcec7ed9fccc9ed5",
+    "credit_diagnostics.py": "05ab4dc727a898ac91bdd6666fb5f70b08652a025fc2de6f2946edca5e4f800d",
+    "validation.py": "6e97570cb52f6e082dfd0d6fa1d0201b432b09bd92af887456416a9505845bcf"
+  },
+  "scope": "Separate candidate implementation; original running G5 untouched"
+}

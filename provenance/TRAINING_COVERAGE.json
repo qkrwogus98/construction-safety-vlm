@@ -1,0 +1,1630 @@
+{
+  "audit_date_kst": "2026-12-04",
+  "scope": "Local source snapshots and saved run/evaluation audit evidence. No fresh remote-server, model, API or optimizer execution.",
+  "complete_final_manuscript_release": false,
+  "inventory_rows": 31,
+  "collected_original_files": 767,
+  "collected_original_directories": 34,
+  "open_items": [
+    "Final CARE on another server/seed: exact run config, source identity, checkpoint and evaluation chain unresolved.",
+    "Final Astra-teacher/Astra-judge VEST: target-generation evidence exists, but exact training/evaluation chain unresolved.",
+    "Later CARE-v1 rerun at step 12325: exact prepared config/source binding not recovered.",
+    "State-GRPO source_fixed.json prepared profile config absent from local collection.",
+    "Current source snapshots evolved over time; identical files for every historical earlier run are not established."
+  ],
+  "runs": [
+    {
+      "id": "sft_v3_v5",
+      "label": "Initial v3/v5 language-LoRA SFT",
+      "status": "completed_recorded",
+      "evidence": [
+        {
+          "path": "experiments/construction_qwen3vl_sft_20260917/README.md",
+          "exists": true,
+          "selected_fields": {
+            "v3": "3294/3294 full-data training and test generation recorded",
+            "v5": "Later 2026-09-25 note confirms trained; older not-trained paragraph stale"
+          },
+          "sha256": "aafc80b8ae2f8e129a7ba1b71e9de06ce9f0b2d8ac7255873af18c8124b38972"
+        },
+        {
+          "path": "experiments/construction_qwen3vl_sft_20260917/server_evidence/lora_v5_completed_20260918/training_report.json",
+          "exists": true,
+          "selected_fields": {
+            "scope": "Saved v5 training report exists; full source binding not rechecked in this audit"
+          },
+          "sha256": "a25f984215e8c66422a7d4ee8a820b330877c664fe57c63fd957b690cdb1ee7e"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_qwen3vl_sft_20260917"
+      ],
+      "config_paths": [
+        "experiments/construction_qwen3vl_sft_20260917/config.example.json",
+        "experiments/construction_qwen3vl_sft_20260917/config.situation_v5.example.json"
+      ],
+      "limitations": [
+        "Current source evolved across v3/v5; collecting it is not proof of exact source identity for every historical run. Already source-covered in initial package."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_qwen3vl_sft_20260917"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 69,
+      "configs": [
+        {
+          "source": "experiments/construction_qwen3vl_sft_20260917/config.example.json",
+          "package_path": "archive/experiments/construction_qwen3vl_sft_20260917/config.example.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_qwen3vl_sft_20260917/config.situation_v5.example.json",
+          "package_path": "archive/experiments/construction_qwen3vl_sft_20260917/config.situation_v5.example.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "focus_sft",
+      "label": "Focus v6 SFT",
+      "status": "completed_recorded",
+      "evidence": [
+        {
+          "path": "experiments/construction_situation_focus_20260921/README.md",
+          "exists": true,
+          "selected_fields": {
+            "optimizer_steps": 3294,
+            "success": true,
+            "reached_training_horizon": true
+          },
+          "sha256": "fb0d807c6cb963301d38cfc1c082170ed983e8d196fd495a522eb3b6c51a42fa"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_focus_20260921"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_focus_20260921/experiment_focus_v6_sft.json"
+      ],
+      "limitations": [
+        "Initial package includes source. Completion is recorded in later README; full original training report is not packaged."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_focus_20260921"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 69,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_focus_20260921/experiment_focus_v6_sft.json",
+          "package_path": "archive/experiments/construction_situation_focus_20260921/experiment_focus_v6_sft.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "original_grpo",
+      "label": "Initial Qwen3-VL GRPO profile/pilot",
+      "status": "optimizer_updates_observed_pilot_completion_unverified",
+      "evidence": [
+        {
+          "path": "notes/construction_grpo_selected_run_2026-09-17.md",
+          "exists": true,
+          "selected_fields": {
+            "first_optimizer_step_completed": "17:29:25 KST",
+            "first_step_seconds": 322.4,
+            "initial_pilot": "step-0 validation exception; source revised",
+            "250_step_pilot": "completion unchecked"
+          },
+          "sha256": "a0e4711a9a5df8735eeaad57ad8548970a0b56400995b596bc0b23a399471cbe"
+        },
+        {
+          "path": "experiments/construction_evidence_grpo_20260918/README.md",
+          "exists": true,
+          "selected_fields": {
+            "section_7_3": "Records prior same-backend 8-step profile mean ~171s and peak ~19.31GiB"
+          },
+          "sha256": "7cad3ae5d9370489acc84d9f6919936102f08b86b933a4299631f21754ec7a02"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_qwen3vl_grpo_20260917"
+      ],
+      "config_paths": [],
+      "limitations": [
+        "Already source-covered; no standalone historical launch configuration found in this local source directory. Do not state 250-step pilot completed."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_qwen3vl_grpo_20260917"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 8,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "evidence_grpo",
+      "label": "Evidence-constrained GRPO diagnostic and smoke implementation",
+      "status": "inference_confirmed_smoke_updates_unverified",
+      "evidence": [
+        {
+          "path": "notes/construction_rollout_variance_n200_g4_result_2026-09-18.md",
+          "exists": true,
+          "selected_fields": {
+            "200_image_diagnostic": "Completed, backward/optimizer/lambda update not executed"
+          },
+          "sha256": "8d9ab4ca16574aa35d094a844f0acbe362cabc841e9e4cd37011e50c90735832"
+        },
+        {
+          "path": "experiments/construction_evidence_grpo_20260918/README.md",
+          "exists": true,
+          "selected_fields": {
+            "smoke": "5-step trainer and commands exist; this audit did not find actual completion report"
+          },
+          "sha256": "7cad3ae5d9370489acc84d9f6919936102f08b86b933a4299631f21754ec7a02"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_evidence_grpo_20260918"
+      ],
+      "config_paths": [
+        "experiments/construction_evidence_grpo_20260918/configs/trainer_smoke_v5_remote.json",
+        "experiments/construction_evidence_grpo_20260918/configs/rollout_variance_v5_remote.json",
+        "experiments/construction_evidence_grpo_20260918/configs/pilot20_step3294_expected.json"
+      ],
+      "limitations": [
+        "Include as REQUIRED dependency of executed state-GRPO profile, not as proof a 5-step smoke completed. Include evidence_grpo/*.py, scripts/*.py, tests/*.py."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_evidence_grpo_20260918"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 24,
+      "configs": [
+        {
+          "source": "experiments/construction_evidence_grpo_20260918/configs/trainer_smoke_v5_remote.json",
+          "package_path": "archive/experiments/construction_evidence_grpo_20260918/configs/trainer_smoke_v5_remote.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_evidence_grpo_20260918/configs/rollout_variance_v5_remote.json",
+          "package_path": "archive/experiments/construction_evidence_grpo_20260918/configs/rollout_variance_v5_remote.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_evidence_grpo_20260918/configs/pilot20_step3294_expected.json",
+          "package_path": "archive/experiments/construction_evidence_grpo_20260918/configs/pilot20_step3294_expected.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "state_grpo",
+      "label": "State GRPO source-label profile",
+      "status": "profile_only_completed",
+      "evidence": [
+        {
+          "path": "experiments/construction_state_grpo_20260920/PROFILE_REPORT.json",
+          "exists": true,
+          "selected_fields": {
+            "completed": true,
+            "step": 2,
+            "horizon": 2,
+            "profile_is_not_effectiveness_evidence": true
+          },
+          "sha256": "5d1dcba5c21c2d8b3b1cb2ec96548cdbff1822c03d56b556a24618d06061b629"
+        },
+        {
+          "path": "experiments/construction_state_grpo_20260920/RESUME_VERIFICATION.json",
+          "exists": true,
+          "selected_fields": {
+            "passed": true,
+            "adapter_bitwise": true,
+            "state_bitwise": true
+          },
+          "sha256": "4b90b3684bb1ddf69eb3d07031705b382306384f88957468a810c618130eb734"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_state_grpo_20260920",
+        "experiments/construction_evidence_grpo_20260918"
+      ],
+      "config_paths": [],
+      "limitations": [
+        "No 50-step full pilot completion established. README config pilot_v1/source_fixed.json is NOT present locally; keep this as an explicit missing runtime asset. Include catalog.json; no human annotation CSV or per-image label data. bootstrap.py requires evidence experiment as a sibling."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_state_grpo_20260920",
+        "archive/experiments/construction_evidence_grpo_20260918"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 32,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "iou_50",
+      "label": "Situation IoU raw-sum/separate-norm 50-step pilots",
+      "status": "completed_recorded",
+      "evidence": [
+        {
+          "path": "notes/construction_grpo_runtime_audit_2026-09-21.md",
+          "exists": true,
+          "selected_fields": {
+            "remote_report_names": [
+              "grpo_situation_iou_raw_sum_50step_20260921",
+              "grpo_situation_iou_separate_norm_50step_20260921"
+            ],
+            "checkpoint": 50,
+            "mean_step_seconds": [
+              82.4883,
+              82.5248
+            ]
+          },
+          "sha256": "10d82f62696a90f57b48e620732848d01a186ee03e1f7611f2e5cc31b9872407"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_20260921"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_20260921/config_raw_sum.json",
+        "experiments/construction_situation_iou_grpo_20260921/config_separate_norm.json"
+      ],
+      "limitations": [
+        "Original remote REPORT files were not found locally; the saved read-only audit records their metrics/checkpoint. Include reference/*.py."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_20260921"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 17,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_20260921/config_raw_sum.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_20260921/config_raw_sum.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_20260921/config_separate_norm.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_20260921/config_separate_norm.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "fast_g0_g1",
+      "label": "Historical serial-generation G0/G1 runs",
+      "status": "interrupted_evidenced",
+      "evidence": [
+        {
+          "path": "experiments/construction_situation_iou_grpo_fast_20260921/review_20260923/REVIEW.md",
+          "exists": true,
+          "selected_fields": {
+            "G0_completed_steps": 2219,
+            "G0_latest_checkpoint": 2219,
+            "G1_completed_step_logs": 2228,
+            "G1_latest_checkpoint": 2200,
+            "processes": "not running at audit",
+            "G2_new_profile": "not found"
+          },
+          "sha256": "08c36767caecab6fa14936823dc0c0c1c1efbe8d1aac6b09a1f1e418cb790a0f"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_fast_20260921"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_fast_20260921/config_g0_no_situation_1epoch.json",
+        "experiments/construction_situation_iou_grpo_fast_20260921/config_raw_sum_1epoch.json",
+        "experiments/construction_situation_iou_grpo_fast_20260921/config_smoke.json"
+      ],
+      "limitations": [
+        "Do not confuse with later completed optimized runs. G1 logs beyond checkpoint 2200 are not a recoverable current state. G2 fast full epoch not demonstrated."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_fast_20260921"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 8,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_fast_20260921/config_g0_no_situation_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fast_20260921/config_g0_no_situation_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_fast_20260921/config_raw_sum_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fast_20260921/config_raw_sum_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_fast_20260921/config_smoke.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fast_20260921/config_smoke.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "fullval_prototype",
+      "label": "Full-validation prototype",
+      "status": "profile_started_optimizer_completion_unverified",
+      "evidence": [
+        {
+          "path": "experiments/construction_situation_iou_grpo_fullval_20260923/VERIFICATION.md",
+          "exists": true,
+          "selected_fields": {
+            "G2_profile": "launched 09:26:51 KST; last progress step1 candidate2; subsequent SSH timeout",
+            "G0_G1_training": "not launched at that observation"
+          },
+          "sha256": "2f3c79a690dd6ea4be3a0755da260088512cb4afa183684311582649080a13a9"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_fullval_20260923"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_fullval_20260923/config_separate_norm_1epoch.json",
+        "experiments/construction_situation_iou_grpo_fullval_20260923/config_raw_sum_1epoch.json",
+        "experiments/construction_situation_iou_grpo_fullval_20260923/config_g0_no_situation_1epoch.json"
+      ],
+      "limitations": [
+        "Preserve as historical launched profile/supporting implementation; no completed optimizer update proved by retained verification note."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_fullval_20260923"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 10,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_fullval_20260923/config_separate_norm_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fullval_20260923/config_separate_norm_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_fullval_20260923/config_raw_sum_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fullval_20260923/config_raw_sum_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_fullval_20260923/config_g0_no_situation_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_fullval_20260923/config_g0_no_situation_1epoch.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "optimized_g0_g1_g2",
+      "label": "Optimized G0/G1/G2 one-epoch comparisons",
+      "status": "completed_evidenced",
+      "evidence": [
+        {
+          "path": "notes/construction_g0_validation_results_2026-09-26.md",
+          "exists": true,
+          "selected_fields": {
+            "G0_steps": 6588,
+            "full_validations": 8
+          },
+          "sha256": "21df7f9e1d0e10659bf7f11247f44e7addb30a0694ca4c8bfd579cf4c0c96efb"
+        },
+        {
+          "path": "notes/construction_g1_test_results_2026-09-26.md",
+          "exists": true,
+          "selected_fields": {
+            "G1_checkpoint": 6588,
+            "test_samples": 1647
+          },
+          "sha256": "9753e0a86c8811a2e0caa2be5397e63bdbc97ed6274eb41779713cba86cc61b3"
+        },
+        {
+          "path": "experiments/construction_g2_assessment_ce_20260930/verification/G2_REUSE_VERIFIED.json",
+          "exists": true,
+          "selected_fields": {
+            "reusable": true,
+            "full_validation_complete": true,
+            "validation_steps": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000,
+              5000,
+              6000,
+              6588
+            ]
+          },
+          "sha256": "0f95f27da66376e7c1100c11d07938599c794c5fc2e114f92ff481aa212e4148"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_optimized_20260923"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_optimized_20260923/config_g0_no_situation_1epoch.json",
+        "experiments/construction_situation_iou_grpo_optimized_20260923/config_raw_sum_1epoch.json",
+        "experiments/construction_situation_iou_grpo_optimized_20260923/config_separate_norm_1epoch.json"
+      ],
+      "limitations": [],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_optimized_20260923"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 18,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_optimized_20260923/config_g0_no_situation_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_optimized_20260923/config_g0_no_situation_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_optimized_20260923/config_raw_sum_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_optimized_20260923/config_raw_sum_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_optimized_20260923/config_separate_norm_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_optimized_20260923/config_separate_norm_1epoch.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g3",
+      "label": "G3 adaptive assessment weight",
+      "status": "training_horizon_reached_final_validation_incomplete",
+      "evidence": [
+        {
+          "path": "experiments/construction_research_update_20260929/SERVER_STATUS.json",
+          "exists": true,
+          "selected_fields": {
+            "runs.grpo_situation_g3_adaptive_1epoch_20260925.REPORT.json": {
+              "step": 6588,
+              "success": false,
+              "reached_horizon": true,
+              "completed_validation_steps": [
+                0,
+                1000,
+                2000,
+                3000,
+                4000,
+                5000,
+                6000
+              ]
+            }
+          },
+          "sha256": "1adb41f4bbe21b21e93d61e43ff65bf1993c5b64ad81dbe80cb97f14587dcdcb"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_g3_20260925"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_g3_20260925/config_g3_1epoch.json"
+      ],
+      "limitations": [
+        "Later final-evaluation deployment code exists, but this audit did not find a locally retained successful completion artifact from it. Do not mark the original full protocol successful."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_g3_20260925"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 15,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_g3_20260925/config_g3_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_g3_20260925/config_g3_1epoch.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g4",
+      "label": "G4 assessment-conditional IoU",
+      "status": "completed_evidenced",
+      "evidence": [
+        {
+          "path": "experiments/construction_g4_completion_analysis_20260929/source/runs/grpo_situation_b_conditional_1epoch_20260926/REPORT.json",
+          "exists": true,
+          "selected_fields": {
+            "success": true,
+            "reached_horizon": true,
+            "step": 6588,
+            "horizon": 6588,
+            "completed_validation_steps": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000,
+              5000,
+              6000,
+              6588
+            ]
+          },
+          "sha256": "8040a6d2fec424678b4868eb28df46d103c3305c49999e1a32d61097551c7e99"
+        },
+        {
+          "path": "experiments/construction_g4_completion_analysis_20260929/TRAINING_AUDIT.json",
+          "exists": true,
+          "selected_fields": {
+            "step_sequence_complete": true,
+            "unique_record_ids": 13176,
+            "checkpoint_5000_6588_hashes_match": true
+          },
+          "sha256": "d19d46df281e7e1519de7c42ed940f746e7a9f62e24b7c851014d9cb4cf07a8d"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_situation_iou_grpo_b_conditional_20260926"
+      ],
+      "config_paths": [
+        "experiments/construction_situation_iou_grpo_b_conditional_20260926/config_b_1epoch.json",
+        "experiments/construction_situation_iou_grpo_b_conditional_20260926/baseline_g2_config.json"
+      ],
+      "limitations": [],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_situation_iou_grpo_b_conditional_20260926"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 15,
+      "configs": [
+        {
+          "source": "experiments/construction_situation_iou_grpo_b_conditional_20260926/config_b_1epoch.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_b_conditional_20260926/config_b_1epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_situation_iou_grpo_b_conditional_20260926/baseline_g2_config.json",
+          "package_path": "archive/experiments/construction_situation_iou_grpo_b_conditional_20260926/baseline_g2_config.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g2_continuation",
+      "label": "G2 second-epoch continuation",
+      "status": "interrupted_evidenced",
+      "evidence": [
+        {
+          "path": "experiments/construction_research_update_20260929/SERVER_STATUS.json",
+          "exists": true,
+          "selected_fields": {
+            "runs.grpo_situation_g2_2epoch_20260928.LATEST.json.step": 8588,
+            "completed_extra_validation": 7588,
+            "step8588_partial_validation_records": 11
+          },
+          "sha256": "1adb41f4bbe21b21e93d61e43ff65bf1993c5b64ad81dbe80cb97f14587dcdcb"
+        },
+        {
+          "path": "notes/construction_remote_training_status_2026-10-02.md",
+          "exists": true,
+          "selected_fields": {
+            "G2_additional_epoch": "still classified incomplete"
+          },
+          "sha256": "5b91e34cc578a7650c57012b490959a6bf286185021f3297d6aa3b08560a9268"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_grpo_continuation_20260928"
+      ],
+      "config_paths": [
+        "experiments/construction_grpo_continuation_20260928/config_g2_2epoch.json",
+        "experiments/construction_grpo_continuation_20260928/config_separate_norm_1epoch.json"
+      ],
+      "limitations": [
+        "Starts from optimized G2 checkpoint-6588 including optimizer/RNG; historical source run/checkpoint are external required assets."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_grpo_continuation_20260928"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 13,
+      "configs": [
+        {
+          "source": "experiments/construction_grpo_continuation_20260928/config_g2_2epoch.json",
+          "package_path": "archive/experiments/construction_grpo_continuation_20260928/config_g2_2epoch.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_grpo_continuation_20260928/config_separate_norm_1epoch.json",
+          "package_path": "archive/experiments/construction_grpo_continuation_20260928/config_separate_norm_1epoch.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g2_ce",
+      "label": "G2 + assessment CE original and numerical continuation",
+      "status": "interrupted_after_two_epochs_evidenced",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11.md",
+          "exists": true,
+          "selected_fields": {
+            "section4": "original run continued with finite-objective code",
+            "planned_steps": 19764,
+            "stopped_step": 14000,
+            "success": false,
+            "reached_horizon": false,
+            "epochs_completed": 2,
+            "evaluated_checkpoint": 13176
+          },
+          "sha256": "6729dc7e1983a6a3025b314abdfa002ce71b1903beb407f31d768bf760371b3c"
+        },
+        {
+          "path": "notes/server_run_audit_2026-11-11/ablation_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "summary.ce_only": "actual 2-epoch checkpoint/test; 3-epoch plan stopped at 14000",
+            "summary.ce_test.samples": 1647,
+            "summary.ce_test.correct": 1451
+          },
+          "sha256": "ea03715790f6195ceb551795c5bd78278b98c2b1d221224b62f6f982fd4ad33c"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g2_assessment_ce_20260930",
+        "experiments/construction_g2_assessment_ce_continuation_20261003"
+      ],
+      "config_paths": [
+        "experiments/construction_g2_assessment_ce_20260930/configs/ce_3epoch_1024.json",
+        "experiments/construction_g2_assessment_ce_continuation_20261003/configs/ce_continuation_3epoch_1024.json"
+      ],
+      "limitations": [
+        "Original repeatedly failed at step7397; last stored checkpoint7200. Finite-objective continuation begins at7201. Include both baseline/ trees, tools initialization/verification, tests fixtures."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_g2_assessment_ce_20260930",
+        "archive/experiments/construction_g2_assessment_ce_continuation_20261003"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 60,
+      "configs": [
+        {
+          "source": "experiments/construction_g2_assessment_ce_20260930/configs/ce_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g2_assessment_ce_20260930/configs/ce_3epoch_1024.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_g2_assessment_ce_continuation_20261003/configs/ce_continuation_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g2_assessment_ce_continuation_20261003/configs/ce_continuation_3epoch_1024.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g5_serial",
+      "label": "Original G5/CARE before paired generation",
+      "status": "interrupted_evidenced",
+      "evidence": [
+        {
+          "path": "experiments/construction_g5_batch_generation_20261001/verification/server/runs/g5_3epoch_1024_20261001/REPORT.json",
+          "exists": true,
+          "selected_fields": {
+            "success": false,
+            "reached_horizon": false,
+            "step": 63,
+            "horizon": 19764
+          },
+          "sha256": "fe6cad824714b22d275e2fa79c7097453035f922d8168d1d69330d23bafdb373"
+        },
+        {
+          "path": "notes/server_run_audit_2026-11-11/ablation_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "g5_3epoch_1024_20261001.LATEST.json.step": 63
+          },
+          "sha256": "ea03715790f6195ceb551795c5bd78278b98c2b1d221224b62f6f982fd4ad33c"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g2_assessment_credit_20261001"
+      ],
+      "config_paths": [
+        "experiments/construction_g2_assessment_credit_20261001/configs/credit_3epoch_1024.json"
+      ],
+      "limitations": [
+        "Initial package has only optimized_runtime.py from this experiment; rest of the actual pre-batch trainer is missing."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_g2_assessment_credit_20261001"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 24,
+      "configs": [
+        {
+          "source": "experiments/construction_g2_assessment_credit_20261001/configs/credit_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g2_assessment_credit_20261001/configs/credit_3epoch_1024.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "g5_batched",
+      "label": "Historical paired-generation G5/CARE",
+      "status": "completed_training_horizon_checkpoint_evidenced",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11/care_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "historical_evaluation_chains.steps": [
+              6588,
+              13176,
+              19764
+            ],
+            "each_evaluation_identity_adapter_matches_checkpoint_marker": true,
+            "each_evaluation_samples": 1647
+          },
+          "sha256": "e63c6ee52cb5ac8ea47cf38e9bc14673f01fbdafc0822eea77540b4a667d5e8e"
+        },
+        {
+          "path": "notes/server_run_audit_2026-11-11/ablation_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "g5_batched_3epoch_1024_20261001.LATEST.json.step": 19764
+          },
+          "sha256": "ea03715790f6195ceb551795c5bd78278b98c2b1d221224b62f6f982fd4ad33c"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g5_batch_generation_20261001"
+      ],
+      "config_paths": [
+        "experiments/construction_g5_batch_generation_20261001/configs/g5_batched_3epoch_1024.json"
+      ],
+      "limitations": [
+        "Already included; historical 3epoch run is not the unresolved final manuscript 92.59% CARE run."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_g5_batch_generation_20261001"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 30,
+      "configs": [
+        {
+          "source": "experiments/construction_g5_batch_generation_20261001/configs/g5_batched_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g5_batch_generation_20261001/configs/g5_batched_3epoch_1024.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "care_v1_1029",
+      "label": "Later CARE-v1 rerun",
+      "status": "interrupted_evidenced",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11/care_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "latest_care_runs[0].path": "runs/care_v1_3epoch_seed20260917_20261029",
+            "step": 12325,
+            "horizon": 19764,
+            "report_success": false,
+            "epoch1_validation_complete": true
+          },
+          "sha256": "e63c6ee52cb5ac8ea47cf38e9bc14673f01fbdafc0822eea77540b4a667d5e8e"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g5_batch_generation_20261001"
+      ],
+      "config_paths": [],
+      "limitations": [
+        "Exact later prepared config/source binding absent from the local audit. Original G5 source lineage is available but must not be asserted byte-identical to this rerun. A 2026-11-10 earlier hash observation noted its epoch1 weights equal historical G5 epoch1 weights."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_g5_batch_generation_20261001"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 30,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "care_v2",
+      "label": "CARE-v2 field credit routing",
+      "status": "interrupted_evidenced",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11/care_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "latest_care_runs[1].path": "runs/care_v2_fields_3epoch_seed20260917_20261029",
+            "step": 13176,
+            "horizon": 19764,
+            "report_success": false,
+            "epoch1_validation_complete": true,
+            "epoch2_validation_complete": false
+          },
+          "sha256": "e63c6ee52cb5ac8ea47cf38e9bc14673f01fbdafc0822eea77540b4a667d5e8e"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_care_v2_token_routing_20261029"
+      ],
+      "config_paths": [
+        "experiments/construction_care_v2_token_routing_20261029/configs/care_v2_fields_3epoch_1024.json"
+      ],
+      "limitations": [
+        "Initial README/SOURCE_ORIGIN describe pre-GPU implementation and are stale as execution status. Include reference/g5_runtime.py. Local source to final run hash equality remains unchecked."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_care_v2_token_routing_20261029"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 31,
+      "configs": [
+        {
+          "source": "experiments/construction_care_v2_token_routing_20261029/configs/care_v2_fields_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_care_v2_token_routing_20261029/configs/care_v2_fields_3epoch_1024.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "answer_only",
+      "label": "Chan-adapted answer-only GRPO",
+      "status": "training_checkpoint_evidenced_completion_unverified",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11/ablation_audit.json",
+          "exists": true,
+          "selected_fields": {
+            "evidence.ablationIdentityScan.matched[0].path": "runs/answer_only_chan_adapted_2epoch_20261104/identity.json",
+            "LATEST.json.step": 8999,
+            "planned_train_steps": 13176,
+            "epoch1_checkpoint_step": 6588,
+            "epoch1_validation_complete": true
+          },
+          "sha256": "ea03715790f6195ceb551795c5bd78278b98c2b1d221224b62f6f982fd4ad33c"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_answer_only_grpo_20261104"
+      ],
+      "config_paths": [
+        "experiments/construction_answer_only_grpo_20261104/configs/chan_adapted_2epoch.json"
+      ],
+      "limitations": [
+        "Do not classify as untrained based on the initial README. Other five configs were prepared alternatives; no actual corresponding training established here. Actual deployed prepared config/hash may differ from template."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_answer_only_grpo_20261104"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 35,
+      "configs": [
+        {
+          "source": "experiments/construction_answer_only_grpo_20261104/configs/chan_adapted_2epoch.json",
+          "package_path": "archive/experiments/construction_answer_only_grpo_20261104/configs/chan_adapted_2epoch.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "papo_hf",
+      "label": "HF G2+PAPO GPU verification",
+      "status": "profile_updates_only_completed",
+      "evidence": [
+        {
+          "path": "experiments/construction_g2_papo_20260930/README.md",
+          "exists": true,
+          "selected_fields": {
+            "actual_4B_gpu_verification": "completed with exact resume",
+            "full_training": "not started"
+          },
+          "sha256": "836da59578853dc7ad663c5f4ec76c0e34448cbfbd9ddc67693921b76bbc1017"
+        },
+        {
+          "path": "experiments/construction_g2_papo_20260930/GPU_VERIFICATION.md",
+          "exists": true,
+          "selected_fields": {
+            "scope": "real model continuous/restart optimizer checks"
+          },
+          "sha256": "36f4432e446bc3e274e20fefcfa603cde8ce522bf2599fe0ca379e65401f756b"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g2_papo_20260930"
+      ],
+      "config_paths": [
+        "experiments/construction_g2_papo_20260930/configs/papo_3epoch_1024.json",
+        "experiments/construction_g2_papo_20260930/configs/g2_matched_3epoch_1024.json"
+      ],
+      "limitations": [
+        "Include as actual disposable training updates, not completed 3epoch PAPO baseline."
+      ],
+      "include_available_source": true,
+      "group": "grounded",
+      "collected_source_dirs": [
+        "archive/experiments/construction_g2_papo_20260930"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 27,
+      "configs": [
+        {
+          "source": "experiments/construction_g2_papo_20260930/configs/papo_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g2_papo_20260930/configs/papo_3epoch_1024.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_g2_papo_20260930/configs/g2_matched_3epoch_1024.json",
+          "package_path": "archive/experiments/construction_g2_papo_20260930/configs/g2_matched_3epoch_1024.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "papo_vllm",
+      "label": "vLLM PAPO candidate",
+      "status": "no_optimizer_training_verified",
+      "evidence": [
+        {
+          "path": "experiments/construction_g2_papo_vllm_20260930/README.md",
+          "exists": true,
+          "selected_fields": {
+            "main_training": "not started",
+            "gpu_verification": "blocked by NVML initialization in recorded status"
+          },
+          "sha256": "b262a500fd635c7439d613d10090226b3f311b9d71ae9b2763ada859373a030b"
+        }
+      ],
+      "source_dirs": [
+        "experiments/construction_g2_papo_vllm_20260930"
+      ],
+      "config_paths": [],
+      "limitations": [
+        "Not selected as executed training. Inference probe artifacts do not establish optimizer training."
+      ],
+      "include_available_source": false,
+      "group": "grounded",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [
+        "experiments/construction_g2_papo_vllm_20260930"
+      ],
+      "source_file_count": 0,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "id": "final_manuscript_care",
+      "label": "Final manuscript CARE with different server/seed",
+      "status": "execution_source_checkpoint_lineage_unresolved",
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11.md",
+          "exists": true,
+          "selected_fields": {
+            "user_confirmed": "different host/seed, one epoch",
+            "intended_accuracy_percent": 92.59,
+            "intended_joint_success_percent": 89.13,
+            "matching_run_checkpoint_predictions": "not linked in audit"
+          },
+          "sha256": "6729dc7e1983a6a3025b314abdfa002ce71b1903beb407f31d768bf760371b3c"
+        }
+      ],
+      "source_dirs": [],
+      "config_paths": [],
+      "limitations": [
+        "Cannot claim all code used for final manuscript has been collected. Need actual run folder/config/identity and matching source snapshot from the other host. Do not substitute historical G5 88.46-89.01% runs."
+      ],
+      "include_available_source": false,
+      "group": "grounded",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [],
+      "source_file_count": 0,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST full-data SFT",
+      "status": "completed",
+      "source_dirs": [
+        "experiments/construction_vest_training_20261003",
+        "experiments/construction_vest_reimplementation_20260926",
+        "experiments/construction_vest_sft_fulltrain_20261005"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_reimplementation_20260926/eval_config.json",
+        "experiments/construction_vest_reimplementation_20260926/judge_config.json",
+        "experiments/construction_vest_sft_fulltrain_20261005/sft_config.json",
+        "experiments/construction_vest_training_20261003/configs/grpo_vest.example.json",
+        "experiments/construction_vest_training_20261003/configs/sft_source_short.example.json",
+        "experiments/construction_vest_training_20261003/configs/sft_source_short.selected.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_sft_fulltrain_20261005/completion_20261006/STATUS.json",
+          "exists": true,
+          "sha256": "04eb8aabb1666e01f5097a77aa78379d72be40dc0773dc5f4d2210385faec93e"
+        },
+        {
+          "path": "experiments/construction_vest_sft_fulltrain_20261005/completion_20261006/SFT_PROVENANCE.json",
+          "exists": true,
+          "sha256": "402fd4b425b2d56af672b4b07a798c88aaf4fbd744d6f24184b461e305e4d819"
+        },
+        {
+          "path": "experiments/construction_vest_sft_fulltrain_20261005/completion_20261006/SELECTED_CHECKPOINT.json",
+          "exists": true,
+          "sha256": "43afde3a4e87affed9d8693b6e4d6504500feaa78979aee531feb2c968fe18a2"
+        }
+      ],
+      "evidence_fields": {
+        "status": "complete",
+        "stage": "sft",
+        "step": 6588,
+        "epoch": 1,
+        "warmup_recipe": "external_teacher_v1",
+        "source_bboxes_supervised": false
+      },
+      "limitations": [
+        "Original model + fresh LoRA; full 13176 images, reviewed think/reflect and fixed labels, no bbox targets. Separate from final user-confirmed Astra/Astra run."
+      ],
+      "steps": 6588,
+      "id": "vest_01",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_training_20261003",
+        "archive/experiments/construction_vest_reimplementation_20260926",
+        "archive/experiments/construction_vest_sft_fulltrain_20261005"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 44,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_reimplementation_20260926/eval_config.json",
+          "package_path": "archive/experiments/construction_vest_reimplementation_20260926/eval_config.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_reimplementation_20260926/judge_config.json",
+          "package_path": "archive/experiments/construction_vest_reimplementation_20260926/judge_config.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_sft_fulltrain_20261005/sft_config.json",
+          "package_path": "archive/experiments/construction_vest_sft_fulltrain_20261005/sft_config.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_training_20261003/configs/grpo_vest.example.json",
+          "package_path": "archive/experiments/construction_vest_training_20261003/configs/grpo_vest.example.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_training_20261003/configs/sft_source_short.example.json",
+          "package_path": "archive/experiments/construction_vest_training_20261003/configs/sft_source_short.example.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_training_20261003/configs/sft_source_short.selected.json",
+          "package_path": "archive/experiments/construction_vest_training_20261003/configs/sft_source_short.selected.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST Sol-judge GRPO full train",
+      "status": "historical endpoint verified by later audit and eval preflight",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_gpt6sol_continue_20261008"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/batch4_resource.json",
+        "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/grpo_vest_fulltrain.json",
+        "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/pilot50.json"
+      ],
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11/vest_audit.json",
+          "exists": true,
+          "sha256": "a9cfed9f70ea471caa285f458312baeaa0394ac0330feb259b2e5acd90f57a48"
+        },
+        {
+          "path": "experiments/construction_vest_grpo_test_20261014/evidence/runs/vest_grpo_test_20261014/preflight/PREFLIGHT.json",
+          "exists": true,
+          "sha256": "0d3d77532dcc6fda152a6a2e3d62a762d65970239e1bca96b5f05892bb63b811"
+        },
+        {
+          "path": "experiments/construction_vest_grpo_gpt6sol_continue_20261008/verification/retry_20261013/REPORT.json",
+          "exists": true,
+          "sha256": "2c714ad222a2f233d9e7ec4b0b6301a80ca59622daf2160ee9a701130b1258dc"
+        }
+      ],
+      "evidence_fields": {
+        "separate_historical_run.selected_step": 6588,
+        "separate_historical_run.judge_config_model": "gpt-6-sol",
+        "retry.resume_step": 4808,
+        "retry.replay_steps_4801_to_4808_loss_and_grad_exact": true
+      },
+      "limitations": [
+        "Direct retry metadata proves resumed at4808. Later Nov11 audit verifies test report linked to checkpoint6588. Do not label as final Astra/Astra manuscript run."
+      ],
+      "steps": 6588,
+      "id": "vest_02",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_grpo_gpt6sol_continue_20261008"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 61,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/batch4_resource.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/batch4_resource.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/grpo_vest_fulltrain.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/grpo_vest_fulltrain.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/pilot50.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_continue_20261008/configs/pilot50.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST Sol-judge 50step pilot",
+      "status": "completed",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/batch4_resource.json",
+        "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/grpo_vest_fulltrain.json",
+        "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/pilot50.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/completion_20261008/PILOT_REPORT.json",
+          "exists": true,
+          "sha256": "2bdf067de57a9045143a4e1dd83c33fef53504446dd1cd4a61f69ee9c9c0cd38"
+        },
+        {
+          "path": "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/completion_20261008/STATUS.json",
+          "exists": true,
+          "sha256": "a846fb421d0ee23a592891a779781433ccff9b2a37278c45a7b1015a902c999f"
+        }
+      ],
+      "evidence_fields": {
+        "status": "complete",
+        "steps_completed": 50,
+        "unique_images": 100,
+        "full_validation": false,
+        "test_evaluated": false
+      },
+      "limitations": [
+        "100 train images,400 responses; no validation/test; coordinate-valid response count0."
+      ],
+      "steps": 50,
+      "id": "vest_03",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_grpo_gpt6sol_pilot50_20261008"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 52,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/batch4_resource.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/batch4_resource.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/grpo_vest_fulltrain.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/grpo_vest_fulltrain.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/pilot50.json",
+          "package_path": "archive/experiments/construction_vest_grpo_gpt6sol_pilot50_20261008/configs/pilot50.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST bbox-choice pilot",
+      "status": "completed",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_bbox_choice_pilot50_20261008"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_bbox_choice_pilot50_20261008/config.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_grpo_bbox_choice_pilot50_20261008/evidence_20261008/REPORT.json",
+          "exists": true,
+          "sha256": "72d29ff696f58b36cccd7b0b3a180df5e426ddab5892ee2453eb802e6bf2dcd9"
+        }
+      ],
+      "evidence_fields": {
+        "status": "complete",
+        "steps": 50,
+        "nonzero_gradient_steps": 50,
+        "train_images": 100,
+        "test_evaluated": false,
+        "free_bbox_generation_measured": false
+      },
+      "limitations": [
+        "GT bbox among four candidates; one-token A-D action. Not free bbox generation or heldout test performance."
+      ],
+      "steps": 50,
+      "id": "vest_04",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_grpo_bbox_choice_pilot50_20261008"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 7,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_bbox_choice_pilot50_20261008/config.json",
+          "package_path": "archive/experiments/construction_vest_grpo_bbox_choice_pilot50_20261008/config.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST Luna-judge pilot",
+      "status": "started_then_failed",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_pilot50_20261006"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_pilot50_20261006/configs/batch4_resource.json",
+        "experiments/construction_vest_grpo_pilot50_20261006/configs/grpo_vest_fulltrain.json",
+        "experiments/construction_vest_grpo_pilot50_20261006/configs/pilot50.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_grpo_pilot50_20261006/LAUNCH_VERIFICATION.json",
+          "exists": true,
+          "sha256": "94a6081cbdabce34855e441b76dd0ad3a1c13aa8860b4667c2e946f4e2dd8e91"
+        },
+        {
+          "path": "experiments/construction_vest_grpo_pilot50_20261006/RUN_PROGRESS_STEP5.json",
+          "exists": true,
+          "sha256": "a82b997c67c0ca048f58e9ebbd7fc2ef92beecf65de57ec334a5f3f66b0846c1"
+        },
+        {
+          "path": "notes/construction_vest_grpo_pilot50_2026-10-06.md",
+          "exists": true,
+          "sha256": "ec48f82bf543c0033840b5600f301a81a74417af8572d298b61d6dc0e0df14a5"
+        }
+      ],
+      "evidence_fields": {
+        "LAUNCH_VERIFICATION.training_started": true,
+        "RUN_PROGRESS.completed_step": 5,
+        "later_note.latest_record": "22/50 updates then HTTP503"
+      },
+      "limitations": [
+        "Direct start/5-step artifacts; later note records22/50 before HTTP503."
+      ],
+      "steps": 22,
+      "id": "vest_05",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_grpo_pilot50_20261006"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 51,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_pilot50_20261006/configs/batch4_resource.json",
+          "package_path": "archive/experiments/construction_vest_grpo_pilot50_20261006/configs/batch4_resource.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_pilot50_20261006/configs/grpo_vest_fulltrain.json",
+          "package_path": "archive/experiments/construction_vest_grpo_pilot50_20261006/configs/grpo_vest_fulltrain.json",
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_pilot50_20261006/configs/pilot50.json",
+          "package_path": "archive/experiments/construction_vest_grpo_pilot50_20261006/configs/pilot50.json",
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST warmup200",
+      "status": "stopped_before_study_optimizer_updates",
+      "source_dirs": [
+        "experiments/construction_vest_sft_paper_warmup_20261005"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_sft_paper_warmup_20261005/sft_config.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_sft_paper_warmup_20261005/README.md",
+          "exists": true,
+          "sha256": "24e713671a6b3a586b15d3dd1f181f1739ecea93a821803b2149802f4d0fb5ff"
+        }
+      ],
+      "evidence_fields": {
+        "README.latest_note": "Stopped optimizer step0; baseline validation only; proposed200-update study not completed"
+      },
+      "limitations": [
+        "521 baseline predictions reused in fulltrain; resource profiles performed trial updates only."
+      ],
+      "steps": 0,
+      "id": "vest_06",
+      "group": "vest",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [
+        "experiments/construction_vest_sft_paper_warmup_20261005"
+      ],
+      "source_file_count": 0,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_sft_paper_warmup_20261005/sft_config.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST multiimage/multimodal branches",
+      "status": "implementation_and_mock_reward_gpu_profiles_only",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_multiimage_20261006",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_multiimage_20261006/configs/grpo_vest_fulltrain.json",
+        "experiments/construction_vest_grpo_multiimage_20261006/configs/grpo_vest_multiimage.json",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/batch4_resource.json",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/concurrent25.json",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/grpo_vest_fulltrain.json",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/pilot50.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_grpo_multiimage_20261006/verification/FINAL_VERIFICATION.json",
+          "exists": true,
+          "sha256": "e5b29413906f5c6036813861ee1683aa5f97487186258cb791128fe4f1ffeaf2"
+        },
+        {
+          "path": "experiments/construction_vest_grpo_multimodal_batch_20261006/README.md",
+          "exists": true,
+          "sha256": "35fdcf3cb8fcd694facfeb525f6ebb94cbf9afde468462b7f48596b996afbe3e"
+        }
+      ],
+      "evidence_fields": {
+        "multiimage.production_training_started": false,
+        "multimodal.README": "GPU profiles with mock reward; no actual study training"
+      },
+      "limitations": [
+        "Do not count profile optimizer updates as actual study training."
+      ],
+      "id": "vest_07",
+      "group": "vest",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [
+        "experiments/construction_vest_grpo_multiimage_20261006",
+        "experiments/construction_vest_grpo_multimodal_batch_20261006"
+      ],
+      "source_file_count": 0,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_multiimage_20261006/configs/grpo_vest_fulltrain.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_multiimage_20261006/configs/grpo_vest_multiimage.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/batch4_resource.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/concurrent25.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/grpo_vest_fulltrain.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        },
+        {
+          "source": "experiments/construction_vest_grpo_multimodal_batch_20261006/configs/pilot50.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST paper GRPO branch",
+      "status": "implementation_prelaunch_profile",
+      "source_dirs": [
+        "experiments/construction_vest_grpo_paper_20261006"
+      ],
+      "config_paths": [
+        "experiments/construction_vest_grpo_paper_20261006/configs/grpo_vest_fulltrain.json"
+      ],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_grpo_paper_20261006/verification/prelaunch_fix_v1/STATUS.json",
+          "exists": true,
+          "sha256": "3bcfe22978bce2b56f9764f35bbb0e0e3807154077ac7a3cf898ed20c30ec9a2"
+        }
+      ],
+      "evidence_fields": {
+        "status": "complete",
+        "phase": "finished",
+        "study_training_started": false,
+        "new_api_calls": 0
+      },
+      "limitations": [
+        "status complete pertains prelaunch verification; study_training_started=false."
+      ],
+      "id": "vest_08",
+      "group": "vest",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [
+        "experiments/construction_vest_grpo_paper_20261006"
+      ],
+      "source_file_count": 0,
+      "configs": [
+        {
+          "source": "experiments/construction_vest_grpo_paper_20261006/configs/grpo_vest_fulltrain.json",
+          "package_path": null,
+          "exists_in_workspace": true
+        }
+      ],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "VEST teacher data",
+      "status": "teacher_generation_review_not_model_training",
+      "source_dirs": [
+        "experiments/construction_vest_astra_server_20261004",
+        "experiments/construction_vest_sol_full_review_20261004",
+        "experiments/construction_vest_sol61_continuation_20261005"
+      ],
+      "config_paths": [],
+      "evidence": [
+        {
+          "path": "experiments/construction_vest_astra_server_20261004/STATUS.json",
+          "exists": true,
+          "sha256": "e1fa072092be5d02b8bc6d37f9124e58b0deb0f73329ba1de643ea32d06452a2"
+        },
+        {
+          "path": "experiments/construction_vest_sol61_continuation_20261005/COMPLETION_REPORT.json",
+          "exists": true,
+          "sha256": "eaed85e819a3bbb468c159e74f3053e54dd059da6ce4372b4fffb9cef2dd3b3e"
+        }
+      ],
+      "evidence_fields": {
+        "Astra.completed": 13176,
+        "Astra.status": "complete",
+        "Astra.training_started": false,
+        "review.completed": 13176,
+        "review.reviewer_model_counts": {
+          "gpt-5.6-sol": 11488,
+          "gpt-6.1-sol": 1688
+        },
+        "review.human_review": false
+      },
+      "limitations": [
+        "Astra13,176 generation complete; review continuation completed. Model-generated targets, not human verified labels."
+      ],
+      "id": "vest_09",
+      "group": "vest",
+      "collected_source_dirs": [
+        "archive/experiments/construction_vest_astra_server_20261004",
+        "archive/experiments/construction_vest_sol_full_review_20261004",
+        "archive/experiments/construction_vest_sol61_continuation_20261005"
+      ],
+      "not_collected_source_dirs": [],
+      "source_file_count": 12,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    },
+    {
+      "label": "Final user-confirmed Astra/Astra VEST",
+      "status": "unresolved_source_run_linkage",
+      "source_dirs": [],
+      "config_paths": [],
+      "evidence": [
+        {
+          "path": "notes/server_run_audit_2026-11-11.md",
+          "exists": true,
+          "sha256": "6729dc7e1983a6a3025b314abdfa002ce71b1903beb407f31d768bf760371b3c"
+        },
+        {
+          "path": "notes/server_run_audit_2026-11-11/vest_audit.json",
+          "exists": true,
+          "sha256": "a9cfed9f70ea471caa285f458312baeaa0394ac0330feb259b2e5acd90f57a48"
+        }
+      ],
+      "evidence_fields": {
+        "user_confirmed_target.sft_teacher": "gpt-6-astra",
+        "user_confirmed_target.grpo_judge": "gpt-6-astra",
+        "source_run_linkage": "unresolved in Nov11 audit"
+      },
+      "limitations": [
+        "User-confirmed final teacher/judge both Astra; source config/run/checkpoint/eval linkage unavailable in scoped records. Cannot claim complete repository until locator supplied."
+      ],
+      "id": "vest_10",
+      "group": "vest",
+      "collected_source_dirs": [],
+      "not_collected_source_dirs": [],
+      "source_file_count": 0,
+      "configs": [],
+      "source_identity_limit": "Local original-byte preservation only unless this file is separately listed in PROFILE_SOURCE_CHECK.json; exact deployed-run identity is not automatically established."
+    }
+  ]
+}

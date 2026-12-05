@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "captured_date_local": "2026-12-05",
+  "host_alias": "server",
+  "scope": "Selected small source/config files, separate from the 767 preserved workspace originals. No model/data/checkpoint payloads. Historical source equality is claimed only for entries with exact_run_identity_hash evidence.",
+  "files": [
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_situation_iou_grpo_b_conditional_20260926/PARENT_SOURCE.json",
+      "source": "vlm_con_2/construction_situation_iou_grpo_b_conditional_20260926/PARENT_SOURCE.json",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_situation_iou_grpo_b_conditional_20260926/PARENT_SOURCE.json",
+      "sha256": "a79e9070334e99d4f8acca3f996fa776c09e468de8fa70c7c0292589fdf6f402",
+      "bytes": 962,
+      "source_sha256": "a79e9070334e99d4f8acca3f996fa776c09e468de8fa70c7c0292589fdf6f402",
+      "source_bytes": 962,
+      "transformation": "none; byte-identical captured source",
+      "kind": "metadata",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "grpo_situation_b_conditional_1epoch_20260926",
+        "preflight_situation_b_conditional_20260926T221928_141803",
+        "profile_situation_b_conditional_20260926",
+        "profile_situation_b_conditional_resume_20260926"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/optimized_runtime.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/optimized_runtime.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/optimized_runtime.py",
+      "sha256": "017257e12dc12d5e01a82453d013f1d6c65aeb595f9da4adb996555eb580a49a",
+      "bytes": 11383,
+      "source_sha256": "017257e12dc12d5e01a82453d013f1d6c65aeb595f9da4adb996555eb580a49a",
+      "source_bytes": 11383,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_20260930",
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_client.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/vllm_client.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_client.py",
+      "sha256": "95aa4afa67958c44202760a310e8ade362f9eb705bd6e673f9cd22edb96841e4",
+      "bytes": 12345,
+      "source_sha256": "95aa4afa67958c44202760a310e8ade362f9eb705bd6e673f9cd22edb96841e4",
+      "source_bytes": 12345,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_20260930",
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_runtime.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/vllm_runtime.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_runtime.py",
+      "sha256": "9a94324dff0f291fe99f6d22a0b9b4813de510a6ce95b86a6bb46aa6d2ddd0bf",
+      "bytes": 8770,
+      "source_sha256": "9a94324dff0f291fe99f6d22a0b9b4813de510a6ce95b86a6bb46aa6d2ddd0bf",
+      "source_bytes": 8770,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_20260930",
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_validation.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/vllm_validation.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_validation.py",
+      "sha256": "661bebd8d0c179f45050185c166dfabc4ec1166f1b48e31bd70618721bd507f8",
+      "bytes": 9312,
+      "source_sha256": "661bebd8d0c179f45050185c166dfabc4ec1166f1b48e31bd70618721bd507f8",
+      "source_bytes": 9312,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_20260930",
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_worker.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/vllm_worker.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/vllm_worker.py",
+      "sha256": "5b008cb6bbf614f1cf858959372b1879ede0748ea888c9c013f9e73f1a4fc54f",
+      "bytes": 21711,
+      "source_sha256": "5b008cb6bbf614f1cf858959372b1879ede0748ea888c9c013f9e73f1a4fc54f",
+      "source_bytes": 21711,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_20260930",
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/gpu_memory_monitor.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/gpu_memory_monitor.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/gpu_memory_monitor.py",
+      "sha256": "75e220c1667790afa6f6cd213b21e67ed6cd198fddc8190cdf320f487594201d",
+      "bytes": 2414,
+      "source_sha256": "75e220c1667790afa6f6cd213b21e67ed6cd198fddc8190cdf320f487594201d",
+      "source_bytes": 2414,
+      "transformation": "none; byte-identical captured source",
+      "kind": "verification_support",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/train.py",
+      "sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+      "bytes": 35418,
+      "source_sha256": "9019b2d01b8d4f7c1cee852b1f9cc6b2deb2480376777f2192a208b468d2d5b9",
+      "source_bytes": 35418,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_inference.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_inference.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_inference.py",
+      "sha256": "edc54d326fc14660d0f13597ce3755e8abbefff98b09e02d7618e4218b32c7d7",
+      "bytes": 14456,
+      "source_sha256": "edc54d326fc14660d0f13597ce3755e8abbefff98b09e02d7618e4218b32c7d7",
+      "source_bytes": 14456,
+      "transformation": "none; byte-identical captured source",
+      "kind": "verification_support",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_resume.py",
+      "source": "vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_resume.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_g2_papo_vllm_20260930/tools/verify_resume.py",
+      "sha256": "e8c12f77733a4fc0c1e35ea5b8da2fabe581a9ec1b434c0c79a368ab90684892",
+      "bytes": 9280,
+      "source_sha256": "e8c12f77733a4fc0c1e35ea5b8da2fabe581a9ec1b434c0c79a368ab90684892",
+      "source_bytes": 9280,
+      "transformation": "none; byte-identical captured source",
+      "kind": "verification_support",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "papo_vllm_preflight_clean_20260930",
+        "papo_vllm_preflight_final_20260930"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/state_core.py",
+      "source": "vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/state_core.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/state_core.py",
+      "sha256": "bc7704c11c650a2edff0b37274564fa139059f517f060681151ee424c64c57dd",
+      "bytes": 10533,
+      "source_sha256": "bc7704c11c650a2edff0b37274564fa139059f517f060681151ee424c64c57dd",
+      "source_bytes": 10533,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "state_grpo_v1_profile_continuous",
+        "state_grpo_v1_profile_resumed"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/train.py",
+      "source": "vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/train.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/backups/before_sft_baseline_20260920/train.py",
+      "sha256": "5bf661e90b13e2258eed31ba94d568d1de3efc504aa1cd24cca6caa3a6c02288",
+      "bytes": 25375,
+      "source_sha256": "5bf661e90b13e2258eed31ba94d568d1de3efc504aa1cd24cca6caa3a6c02288",
+      "source_bytes": 25375,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_source",
+      "evidence_level": "exact_run_identity_hash",
+      "reason": "Content recorded in a run identity is absent from all preserved source-manifest hashes.",
+      "run_associations": [
+        "state_grpo_v1_profile_continuous",
+        "state_grpo_v1_profile_resumed"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+      "source": "vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+      "remote_path": "/mnt/nvme0ssd/vlm_con_2/construction_state_grpo_20260920/pilot_v1/source_fixed.json",
+      "sha256": "3af4f3b7365f4be15a6dabe34c44be6f45b9061c04361939a9f8f23c904f6e71",
+      "bytes": 3070,
+      "source_sha256": "3af4f3b7365f4be15a6dabe34c44be6f45b9061c04361939a9f8f23c904f6e71",
+      "source_bytes": 3070,
+      "transformation": "none; byte-identical captured source",
+      "kind": "training_config",
+      "evidence_level": "exact_identity_config_value_match",
+      "reason": "Previously absent source_fixed.json; its entire parsed JSON equals config in both state profile identities.",
+      "run_associations": [
+        "state_grpo_v1_profile_continuous",
+        "state_grpo_v1_profile_resumed"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con/train_9B.py",
+      "source": "vlm_con/train_9B.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con/train_9B.py",
+      "sha256": "273ac5b69440c6cfb9b39e4568a2a2c58be5f594d80a4cc63666754b65dc29d4",
+      "bytes": 5127,
+      "source_sha256": "273ac5b69440c6cfb9b39e4568a2a2c58be5f594d80a4cc63666754b65dc29d4",
+      "source_bytes": 5127,
+      "transformation": "none; byte-identical captured source",
+      "kind": "older_training_source_candidate",
+      "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+      "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+      "run_associations": [
+        "vlm_con/outputs_v2/checkpoint-70200"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con/Qwen3_5_4B_ConstructionSafety_pilot.py",
+      "source": "vlm_con/Qwen3_5_4B_ConstructionSafety_pilot.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con/Qwen3_5_4B_ConstructionSafety_pilot.py",
+      "sha256": "60de7f6ef5e60830c875c6be0aa0a3bdce3b8d811fa75965911b89dccc072ef6",
+      "bytes": 13749,
+      "source_sha256": "60de7f6ef5e60830c875c6be0aa0a3bdce3b8d811fa75965911b89dccc072ef6",
+      "source_bytes": 13749,
+      "transformation": "none; byte-identical captured source",
+      "kind": "older_training_source_candidate",
+      "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+      "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+      "run_associations": [
+        "vlm_con/outputs_v2/checkpoint-70200"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con/convert2.py",
+      "source": "vlm_con/convert2.py",
+      "remote_path": "/mnt/nvme0ssd/vlm_con/convert2.py",
+      "sha256": "ce95b9b2d9fc138961c74aa35fcc2c8e3629c14d05915e940212db3154f70267",
+      "bytes": 65881,
+      "source_sha256": "ce95b9b2d9fc138961c74aa35fcc2c8e3629c14d05915e940212db3154f70267",
+      "source_bytes": 65881,
+      "transformation": "none; byte-identical captured source",
+      "kind": "older_training_source_candidate",
+      "evidence_level": "matching_data_or_output_paths_without_run_source_hash",
+      "reason": "Current source references hf_constr_v2 and/or outputs_v2, whose observed trainer_state reaches 70200/70200. Run-time source checksum is unavailable, so historical byte-exact execution is not established.",
+      "run_associations": [
+        "vlm_con/outputs_v2/checkpoint-70200"
+      ]
+    },
+    {
+      "path": "archive/server_snapshots/20261205/vlm_con/unsloth.ipynb",
+      "source": "vlm_con/unsloth.ipynb",
+      "remote_path": "/mnt/nvme0ssd/vlm_con/unsloth.ipynb",
+      "sha256": "837779520fefcf8e739566887aa9fd37ac921aee9c2ce5f240bf008288da5c3f",
+      "bytes": 7483,
+      "source_sha256": "307daa284ebab969a0f74f72d94168a23b9aca5201f34bd937137b0f75261374",
+      "source_bytes": 28816,
+      "transformation": "Notebook outputs/execution counts cleared; code-cell sources unchanged. Exact captured notebook is preserved locally outside Git and remains unchanged on the server.",
+      "kind": "historical_training_notebook",
+      "evidence_level": "matching_output_path_and_step_budget_without_run_source_hash",
+      "reason": "Notebook code sets output_dir=outputs_qwen35 and max_steps=100, matching observed trainer_state global_step=max_steps=100.",
+      "run_associations": [
+        "vlm_con/outputs_qwen35/checkpoint-100"
+      ]
+    }
+  ],
+  "counts": {
+    "captured_files": 17,
+    "packaged_files": 17,
+    "byte_identical_sources": 16,
+    "output_cleared_notebooks": 1
+  }
+}
